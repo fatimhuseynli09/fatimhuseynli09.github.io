@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bceafa">
+  <meta name="description" content="Choose a movie genre and get a hand-picked film recommendation from Fatima Huseynli.">
+  <title>Movie Recommender — Fatima Huseynli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Fatima Huseynli home"><span class="brand-mark">F</span><span>Fatima Huseynli</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+        <a class="nav-link active" href="recommender.html" aria-current="page">Movie Recommender</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="recommender-page container" aria-labelledby="recommender-title">
+      <header class="recommender-heading">
+        <p class="eyebrow"><span class="status-dot"></span> A LITTLE SOMETHING TO WATCH</p>
+        <h1 id="recommender-title">Get a Movie <span class="text-accent">Recommendation.</span></h1>
+        <p class="page-intro">Pick a mood, press play in your imagination, and see what finds you.</p>
+      </header>
+
+      <section class="media-player" aria-label="Movie recommendation player">
+        <div class="media-player-topbar">
+          <span class="player-brand"><span class="player-brand-dot" aria-hidden="true"></span> FATIMA’S MOVIE MIX</span>
+          <span class="player-window-label">Y2K PLAYER · 01</span>
+        </div>
+        <div class="media-player-screen">
+          <div class="player-screen-art" aria-hidden="true">
+            <span class="player-orbit orbit-a"></span>
+            <span class="player-orbit orbit-b"></span>
+            <span class="player-spark">✳</span>
+          </div>
+          <div class="player-intro">
+            <p class="eyebrow">YOUR NEXT LITTLE OBSESSION</p>
+            <h2>Find your next favorite.</h2>
+            <p>Something for a cozy night in, a plot twist, or a little movie magic.</p>
+          </div>
+
+          <section class="genre-picker" aria-labelledby="genre-heading">
+            <div class="genre-heading-row">
+              <h3 id="genre-heading">Choose your genre</h3>
+              <span>6 moods · endless possibilities</span>
+            </div>
+            <div class="genre-grid">
+              <button class="genre-button genre-drama" type="button" data-genre="drama" aria-pressed="false">Drama</button>
+              <button class="genre-button genre-animation" type="button" data-genre="animation" aria-pressed="false">Animation</button>
+              <button class="genre-button genre-crime" type="button" data-genre="crime" aria-pressed="false">Crime</button>
+              <button class="genre-button genre-thriller" type="button" data-genre="thriller" aria-pressed="false">Thriller</button>
+              <button class="genre-button genre-mystery" type="button" data-genre="mystery" aria-pressed="false">Mystery</button>
+              <button class="genre-button genre-horror" type="button" data-genre="horror" aria-pressed="false">Horror</button>
+            </div>
+          </section>
+
+          <div class="player-actions">
+            <button class="button button-primary shuffle-button" type="button" data-shuffle>Shuffle / Surprise Me <span aria-hidden="true">✦</span></button>
+            <button class="button button-secondary another-button" type="button" data-recommend-another hidden>Recommend Another <span aria-hidden="true">↻</span></button>
+          </div>
+
+          <article class="recommendation-card" data-recommendation aria-labelledby="recommendation-title" hidden>
+            <div class="recommendation-card-top">
+              <span class="recommendation-kicker" data-recommendation-kicker></span>
+              <span class="recommendation-spark" aria-hidden="true">✧</span>
+            </div>
+            <h3 id="recommendation-title" data-recommendation-title></h3>
+            <p class="recommendation-year" data-recommendation-year></p>
+            <p class="recommendation-note" data-recommendation-note></p>
+          </article>
+          <p class="player-status" data-player-status role="status" aria-live="polite">Tap a genre or surprise me to get started.</p>
+        </div>
+        <div class="media-player-foot">
+          <span>GOOD VIBES · HAND-PICKED</span>
+          <span class="player-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="index.html">Made with curiosity<span aria-hidden="true"> ✳</span></a>
+      <span class="footer-note">© <span data-year>2025</span> Fatima Huseynli</span>
+      <a class="github-link" href="https://github.com/fatimhuseynli09/fatimhuseynli09.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visit the project on GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.91.1-.72.39-1.2.7-1.48-2.47-.28-5.06-1.24-5.06-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.21-5.08 5.48.4.35.75 1.02.75 2.06v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

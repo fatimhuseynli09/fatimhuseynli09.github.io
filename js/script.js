@@ -178,3 +178,104 @@ if (profileQuest) {
     });
   });
 }
+
+// Edit these genre lists to add or replace your own movie recommendations.
+const movieRecommendationsByGenre = {
+  drama: [
+    { title: "Little Women", year: 2019, note: "I recommend this for its warm characters, beautiful settings, and thoughtful story about family." },
+    { title: "Hidden Figures", year: 2016, note: "An uplifting pick about determination, teamwork, and brilliance that deserves to be seen." },
+    { title: "Good Will Hunting", year: 1997, note: "I like this one for its heartfelt performances and story about finding your direction." }
+  ],
+  animation: [
+    { title: "Spirited Away", year: 2001, note: "A visually wondrous adventure with little details that make every rewatch rewarding." },
+    { title: "Spider-Man: Into the Spider-Verse", year: 2018, note: "I recommend it for its inventive animation and energetic, heartfelt storytelling." },
+    { title: "Coco", year: 2017, note: "A colorful, moving story about family, music, and remembering the people we love." }
+  ],
+  crime: [
+    { title: "Catch Me If You Can", year: 2002, note: "A lively cat-and-mouse story with a fun pace and two magnetic leads." },
+    { title: "Ocean's Eleven", year: 2001, note: "A stylish, easy-to-watch heist with a clever plan and a great ensemble." },
+    { title: "The Godfather", year: 1972, note: "A richly atmospheric classic with iconic performances and careful storytelling." }
+  ],
+  thriller: [
+    { title: "Searching", year: 2018, note: "Its screen-based storytelling makes every clue feel close at hand and keeps the tension high." },
+    { title: "Run", year: 2020, note: "A compact, tense watch that builds its suspense scene by scene." },
+    { title: "Prisoners", year: 2013, note: "A gripping mystery-thriller with a moody atmosphere and difficult choices at its center." }
+  ],
+  mystery: [
+    { title: "Knives Out", year: 2019, note: "A playful whodunit full of personality, sharp clues, and delightful twists." },
+    { title: "Enola Holmes", year: 2020, note: "A lively mystery with a curious lead and lots to notice along the way." },
+    { title: "The Prestige", year: 2006, note: "I recommend this for its layered clues and the fun of piecing the puzzle together." }
+  ],
+  horror: [
+    { title: "Get Out", year: 2017, note: "Clever ideas meet a tense, tightly paced story that stays with you afterward." },
+    { title: "A Quiet Place", year: 2018, note: "A suspenseful pick that turns every quiet moment into part of the story." },
+    { title: "Coraline", year: 2009, note: "A wonderfully strange animated world with just the right eerie edge." }
+  ]
+};
+
+const moviePlayer = document.querySelector(".media-player");
+
+if (moviePlayer) {
+  const genreButtons = moviePlayer.querySelectorAll("[data-genre]");
+  const shuffleButton = moviePlayer.querySelector("[data-shuffle]");
+  const anotherButton = moviePlayer.querySelector("[data-recommend-another]");
+  const recommendationCard = moviePlayer.querySelector("[data-recommendation]");
+  const recommendationKicker = moviePlayer.querySelector("[data-recommendation-kicker]");
+  const recommendationTitle = moviePlayer.querySelector("[data-recommendation-title]");
+  const recommendationYear = moviePlayer.querySelector("[data-recommendation-year]");
+  const recommendationNote = moviePlayer.querySelector("[data-recommendation-note]");
+  const playerStatus = moviePlayer.querySelector("[data-player-status]");
+  const genres = Object.keys(movieRecommendationsByGenre);
+  let selectedGenre = "";
+  let previousRecommendation = null;
+
+  const chooseRandom = (items) => items[Math.floor(Math.random() * items.length)];
+
+  const updateGenreButtons = () => {
+    genreButtons.forEach((button) => {
+      const isSelected = button.dataset.genre === selectedGenre;
+      button.classList.toggle("is-selected", isSelected);
+      button.setAttribute("aria-pressed", String(isSelected));
+    });
+  };
+
+  const showRecommendation = (genre) => {
+    const options = movieRecommendationsByGenre[genre];
+    const alternatives = options.length > 1
+      ? options.filter((movie) => movie !== previousRecommendation)
+      : options;
+    const recommendation = chooseRandom(alternatives);
+    previousRecommendation = recommendation;
+
+    recommendationKicker.textContent = `MOVIE PICK · ${genre.toUpperCase()}`;
+    recommendationTitle.textContent = recommendation.title;
+    recommendationYear.textContent = String(recommendation.year);
+    recommendationNote.textContent = recommendation.note || "Write your personal note here...";
+    recommendationCard.classList.remove("is-visible");
+    recommendationCard.hidden = false;
+    void recommendationCard.offsetWidth;
+    recommendationCard.classList.add("is-visible");
+    anotherButton.hidden = false;
+    playerStatus.textContent = `Your ${genre} pick: ${recommendation.title}.`;
+  };
+
+  const selectGenre = (genre) => {
+    selectedGenre = genre;
+    updateGenreButtons();
+    showRecommendation(genre);
+  };
+
+  genreButtons.forEach((button) => {
+    button.addEventListener("click", () => selectGenre(button.dataset.genre));
+  });
+
+  shuffleButton.addEventListener("click", () => {
+    selectGenre(chooseRandom(genres));
+  });
+
+  anotherButton.addEventListener("click", () => {
+    if (selectedGenre) {
+      showRecommendation(selectedGenre);
+    }
+  });
+}
