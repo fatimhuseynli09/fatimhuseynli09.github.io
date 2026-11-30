@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
-  <meta name="description" content="Get to know Fatima Huseynli and her approach to learning and making for the web.">
+  <meta name="theme-color" content="#bceafa">
+  <meta name="description" content="Get to know Fatima Huseynli, a first-year student at ADA University, through her profile letter, hobbies, and interests.">
   <title>About — Fatima Huseynli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,31 +29,129 @@
   </header>
 
   <main id="main">
-    <section class="page-hero container">
-      <p class="eyebrow"><span class="status-dot"></span> A LITTLE ABOUT ME</p>
-      <h1>Learning, making,<br><span class="text-accent">and staying curious.</span></h1>
-      <p class="page-intro">I’m Fatima Huseynli. I enjoy turning new ideas into things you can see, use, and explore.</p>
-      <div class="about-art" aria-hidden="true"><span class="about-art-circle"></span><span class="about-art-star">✳</span><span class="about-art-caption">IN PROGRESS<br>BY DESIGN</span></div>
-    </section>
+    <section class="letter-quest container" data-profile-quest aria-labelledby="about-title">
+      <header class="letter-page-heading">
+        <p class="eyebrow"><span class="status-dot"></span> A LITTLE ABOUT ME</p>
+        <h1 id="about-title">A note from <span class="text-accent">Fatima.</span></h1>
+        <p class="page-intro">A tiny profile, sealed up in a little Y2K nostalgia. Tap to open.</p>
+      </header>
 
-    <section class="section section-soft">
-      <div class="container about-content">
-        <div><p class="eyebrow">MY APPROACH</p><h2>Curiosity is<br>a good compass.</h2></div>
-        <div class="about-prose">
-          <p>I believe the best way to learn is to make something. This portfolio is a snapshot of that process: a place to try ideas, build useful things, and get a little better with each project.</p>
-          <p>I care about clear, considered experiences — the small details that make a page feel easy to use, and the thoughtful choices that help an idea come through.</p>
-          <p>There’s always more to discover. For now, I’m happy to keep exploring and share a few things along the way.</p>
-          <a class="button button-primary" href="projects.html">See what I’m making <span aria-hidden="true">↗</span></a>
+      <div class="letter-shell">
+        <div class="letter-sealed">
+          <span class="letter-seal" aria-hidden="true">✦</span>
+          <div class="letter-sealed-copy">
+            <p class="letter-label">INCOMING Y2K · PROFILE LETTER</p>
+            <h2>Something about me</h2>
+            <p data-letter-teaser>A first-year ADA student, a curious mind, and a few things I love.</p>
+          </div>
+          <div class="letter-actions">
+            <button class="button button-primary letter-open" type="button" data-open-letter>
+              Open Letter <span aria-hidden="true">🪼</span>
+            </button>
+            <a class="skip-animation" href="#letter-content" data-skip-animation>Skip animation</a>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section container values-section">
-      <p class="eyebrow">A FEW THINGS I VALUE</p>
-      <div class="values-grid">
-        <article class="value-card"><span class="value-index">01</span><h3>Stay curious</h3><p>Ask better questions. Keep learning new things.</p></article>
-        <article class="value-card"><span class="value-index">02</span><h3>Make it clear</h3><p>Good experiences feel thoughtful, useful, and easy to navigate.</p></article>
-        <article class="value-card"><span class="value-index">03</span><h3>Keep creating</h3><p>Progress comes from showing up, trying, and refining.</p></article>
+        <article class="letter-reveal" id="letter-content" data-letter-content aria-labelledby="letter-heading" aria-hidden="true" inert>
+          <div class="letter-letterhead">
+            <span class="letter-label">PROFILE NOTE · ADA UNIVERSITY</span>
+            <span class="letter-stamp" aria-hidden="true">✳</span>
+          </div>
+          <h2 id="letter-heading" tabindex="-1">Hello, I’m Fatima.</h2>
+          <div class="letter-profile">
+            <div class="letter-photo-frame">
+              <img src="images/about-star.jpg" alt="Fatima Huseynli, a first-year student at ADA University" data-profile-image>
+              <span class="photo-caption">A LITTLE STAR MOMENT</span>
+            </div>
+            <div class="letter-bio">
+              <p>I’m a first-year student at ADA University, learning by exploring new ideas and turning them into things I can share. I’m curious about technology, enjoy making projects, and believe that asking good questions is one of the best ways to grow.</p>
+              <p>Outside the classroom, I love debating and photography. They help me see a topic from a new angle, notice small details, and tell a story in my own way.</p>
+              <a class="button button-secondary" href="projects.html">See what I’m making <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <section class="web-journey-card" aria-labelledby="web-journey-title">
+            <div class="web-journey-heading">
+              <p class="eyebrow">LEARNING BY BUILDING</p>
+              <h3 id="web-journey-title">Building This Website</h3>
+            </div>
+            <p>Creating this portfolio from scratch has been a hands-on way to learn how ideas become a real website. I’ve been working with HTML, CSS, and JavaScript, using Git and GitHub to track and share my work, and exploring AI-assisted development as another tool in my process.</p>
+            <ul class="journey-tools" aria-label="Tools and technologies used">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git &amp; GitHub</li><li>AI-assisted development</li>
+            </ul>
+          </section>
+
+          <section class="quest-dashboard" aria-labelledby="quest-title">
+            <div class="quest-heading">
+              <div>
+                <p class="eyebrow">YOUR LITTLE PROFILE QUEST</p>
+                <h3 id="quest-title">Profile Quest XP Bar</h3>
+              </div>
+              <span class="xp-total"><span data-xp-total>0</span> <span>XP</span></span>
+            </div>
+            <div class="quest-meter" role="progressbar" aria-label="Profile Quest XP" aria-valuemin="0" aria-valuemax="125" aria-valuenow="0">
+              <span class="quest-meter-fill" data-xp-fill></span>
+            </div>
+            <div class="quest-meter-meta"><span data-xp-message>Open the letter and explore all four hobby cards to earn XP.</span><span data-xp-label>0 / 125 XP</span></div>
+            <p class="quest-announcement" data-quest-announcement role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="hobbies-section" aria-labelledby="hobbies-title">
+            <div class="hobbies-heading">
+              <div>
+                <p class="eyebrow">AFTER CLASS, TOO</p>
+                <h3 id="hobbies-title">Other Skills &amp; Hobbies</h3>
+              </div>
+              <span class="hobby-hint">Choose a card · +25 XP</span>
+            </div>
+            <div class="hobbies-grid">
+              <button class="hobby-card" type="button" data-hobby="debating" aria-pressed="false">
+                <span class="hobby-card-heading">
+                  <span class="hobby-number">01 / SPEAK UP</span>
+                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
+                </span>
+                <span class="hobby-title">Debating</span>
+                <span class="hobby-description">I enjoy building a case, listening closely, and discovering a fresh perspective.</span>
+                <span class="hobby-gallery hobby-gallery-two">
+                  <img src="images/debate1.jpg" alt="Fatima taking part in a debate" data-profile-image>
+                  <img src="images/debate2.jpg" alt="A second moment from Fatima’s debating activities" data-profile-image>
+                </span>
+              </button>
+              <button class="hobby-card" type="button" data-hobby="music" aria-pressed="false">
+                <span class="hobby-card-heading">
+                  <span class="hobby-number">02 / FIND THE RHYTHM</span>
+                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
+                </span>
+                <span class="hobby-title">Music</span>
+                <span class="hobby-description">Music is a favorite way to recharge, find a mood, and add a little rhythm to the day.</span>
+                <span class="hobby-artwork music-art" aria-hidden="true"><span>♫</span><i></i><i></i><i></i></span>
+              </button>
+              <button class="hobby-card" type="button" data-hobby="cinema" aria-pressed="false">
+                <span class="hobby-card-heading">
+                  <span class="hobby-number">03 / A STORY ON SCREEN</span>
+                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
+                </span>
+                <span class="hobby-title">Cinema</span>
+                <span class="hobby-description">I love getting swept into a story and noticing the details that make a film memorable.</span>
+                <span class="hobby-artwork cinema-art" aria-hidden="true"><span>▶</span><i></i><i></i></span>
+              </button>
+              <button class="hobby-card" type="button" data-hobby="more" aria-pressed="false">
+                <span class="hobby-card-heading">
+                  <span class="hobby-number">04 / A LITTLE OF EVERYTHING</span>
+                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
+                </span>
+                <span class="hobby-title">Honorable Mentions &amp; More</span>
+                <span class="hobby-description">Photography, little discoveries, and room for the next thing that catches my eye.</span>
+                <span class="hobby-gallery hobby-gallery-three">
+                  <img src="images/photo1.jpg" alt="Photograph by Fatima, photo one" data-profile-image>
+                  <img src="images/photo2.jpg" alt="Photograph by Fatima, photo two" data-profile-image>
+                  <img src="images/photo3.jpg" alt="Photograph by Fatima, photo three" data-profile-image>
+                </span>
+                <span class="other-interests">More interests to come ✧</span>
+              </button>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
   </main>
