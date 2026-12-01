@@ -22,6 +22,48 @@ document.querySelectorAll("[data-year]").forEach((year) => {
   year.textContent = String(new Date().getFullYear());
 });
 
+document.querySelectorAll("[data-site-rating]").forEach((rating) => {
+  const stars = [...rating.querySelectorAll("[data-rating-star]")];
+  const note = rating.querySelector("[data-rating-note]");
+  let selectedStar = null;
+
+  const showRating = (star, isSelection) => {
+    stars.forEach((item) => {
+      item.classList.add("is-lit");
+      item.setAttribute("aria-pressed", String(isSelection && item === star));
+    });
+    note.hidden = false;
+  };
+
+  const resetPreview = () => {
+    if (selectedStar) {
+      return;
+    }
+
+    stars.forEach((star) => {
+      star.classList.remove("is-lit");
+      star.setAttribute("aria-pressed", "false");
+    });
+    note.hidden = true;
+  };
+
+  stars.forEach((star) => {
+    star.addEventListener("pointerenter", () => showRating(star, false));
+    star.addEventListener("focus", () => showRating(star, false));
+    star.addEventListener("click", () => {
+      selectedStar = star;
+      showRating(star, true);
+    });
+  });
+
+  rating.querySelector(".rating-stars").addEventListener("pointerleave", resetPreview);
+  rating.querySelector(".rating-stars").addEventListener("focusout", (event) => {
+    if (!rating.querySelector(".rating-stars").contains(event.relatedTarget)) {
+      resetPreview();
+    }
+  });
+});
+
 const showImagePlaceholder = (image) => {
   if (image.dataset.placeholderShown) {
     return;
