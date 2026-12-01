@@ -24,44 +24,28 @@ document.querySelectorAll("[data-year]").forEach((year) => {
 
 document.querySelectorAll("[data-site-rating]").forEach((rating) => {
   const stars = [...rating.querySelectorAll("[data-rating-star]")];
+  const starsContainer = rating.querySelector(".rating-stars");
   const note = rating.querySelector("[data-rating-note]");
-  let selectedStar = null;
 
-  const showRating = (star, isSelection) => {
-    stars.forEach((item) => {
-      item.classList.add("is-lit");
-      item.setAttribute("aria-pressed", String(isSelection && item === star));
-    });
+  const showRating = (event) => {
+    starsContainer.classList.add("is-rated");
     note.hidden = false;
+
+    if (event.type === "pointerdown" || event.type === "click") {
+      const selectedStar = event.target instanceof Element
+        ? event.target.closest("[data-rating-star]")
+        : null;
+      if (selectedStar) {
+        stars.forEach((star) => {
+          star.setAttribute("aria-pressed", String(star === selectedStar));
+        });
+      }
+    }
   };
 
-  const resetPreview = () => {
-    if (selectedStar) {
-      return;
-    }
-
-    stars.forEach((star) => {
-      star.classList.remove("is-lit");
-      star.setAttribute("aria-pressed", "false");
-    });
-    note.hidden = true;
-  };
-
-  stars.forEach((star) => {
-    star.addEventListener("pointerenter", () => showRating(star, false));
-    star.addEventListener("focus", () => showRating(star, false));
-    star.addEventListener("click", () => {
-      selectedStar = star;
-      showRating(star, true);
-    });
-  });
-
-  rating.querySelector(".rating-stars").addEventListener("pointerleave", resetPreview);
-  rating.querySelector(".rating-stars").addEventListener("focusout", (event) => {
-    if (!rating.querySelector(".rating-stars").contains(event.relatedTarget)) {
-      resetPreview();
-    }
-  });
+  starsContainer.addEventListener("pointerdown", showRating);
+  starsContainer.addEventListener("click", showRating);
+  starsContainer.addEventListener("mouseenter", showRating);
 });
 
 const showImagePlaceholder = (image) => {
@@ -228,7 +212,7 @@ const movieRecommendationsByGenre = {
     { title: "Hidden Figures", year: 2016, note: "An uplifting pick about determination, teamwork, and brilliance that deserves to be seen." },
     { title: "Good Will Hunting", year: 1997, note: "I like this one for its heartfelt performances and story about finding your direction." }
   ],
-  animation: [
+  fantasy: [
     { title: "Spirited Away", year: 2001, note: "A visually wondrous adventure with little details that make every rewatch rewarding." },
     { title: "Spider-Man: Into the Spider-Verse", year: 2018, note: "I recommend it for its inventive animation and energetic, heartfelt storytelling." },
     { title: "Coco", year: 2017, note: "A colorful, moving story about family, music, and remembering the people we love." }
