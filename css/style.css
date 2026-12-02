@@ -399,7 +399,7 @@ h1 { max-width: 680px; margin-bottom: 22px; font-size: clamp(48px, 6vw, 72px); f
   text-shadow: 0 1px rgba(255,255,255,.75);
   transition: color .22s ease, transform .22s ease, box-shadow .22s ease, text-shadow .22s ease;
 }
-.rating-stars.is-rated .rating-star { transform: translateY(-2px); color: #f2b928; text-shadow: 0 0 10px rgba(255,202,64,.55); box-shadow: inset 0 1px 2px white, 0 0 0 1px rgba(255,207,75,.38), 0 5px 13px rgba(210,153,29,.2); }
+.rating-stars.is-rated .rating-star, .rating-star.is-previewed { transform: translateY(-2px); color: #f2b928; text-shadow: 0 0 10px rgba(255,202,64,.55); box-shadow: inset 0 1px 2px white, 0 0 0 1px rgba(255,207,75,.38), 0 5px 13px rgba(210,153,29,.2); }
 .rating-note { position: relative; max-width: 280px; margin: 0; color: var(--blue-deep); font-size: 10px; font-weight: 700; line-height: 1.5; }
 .rating-note:not([hidden]) { animation: rating-note-pop .35s ease both; }
 .rating-note:not([hidden])::before, .rating-note:not([hidden])::after { position: absolute; color: #e6ad23; animation: rating-sparkle .8s ease-out both; content: "✦"; }

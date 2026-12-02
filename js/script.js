@@ -26,26 +26,33 @@ document.querySelectorAll("[data-site-rating]").forEach((rating) => {
   const stars = [...rating.querySelectorAll("[data-rating-star]")];
   const starsContainer = rating.querySelector(".rating-stars");
   const note = rating.querySelector("[data-rating-note]");
+  let ratingTimeout;
 
-  const showRating = (event) => {
-    starsContainer.classList.add("is-rated");
-    note.hidden = false;
-
-    if (event.type === "pointerdown" || event.type === "click") {
-      const selectedStar = event.target instanceof Element
-        ? event.target.closest("[data-rating-star]")
-        : null;
-      if (selectedStar) {
-        stars.forEach((star) => {
-          star.setAttribute("aria-pressed", String(star === selectedStar));
-        });
-      }
+  starsContainer.addEventListener("click", (event) => {
+    const selectedStar = event.target instanceof Element
+      ? event.target.closest("[data-rating-star]")
+      : null;
+    const selectedIndex = stars.indexOf(selectedStar);
+    if (selectedIndex === -1) {
+      return;
     }
-  };
 
-  starsContainer.addEventListener("pointerdown", showRating);
-  starsContainer.addEventListener("click", showRating);
-  starsContainer.addEventListener("mouseenter", showRating);
+    clearTimeout(ratingTimeout);
+    starsContainer.classList.remove("is-rated");
+    note.hidden = true;
+
+    stars.forEach((star, index) => {
+      const isSelected = index <= selectedIndex;
+      star.classList.toggle("is-previewed", isSelected);
+      star.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    ratingTimeout = setTimeout(() => {
+      stars.forEach((star) => star.classList.remove("is-previewed"));
+      starsContainer.classList.add("is-rated");
+      note.hidden = false;
+    }, 450);
+  });
 });
 
 const showImagePlaceholder = (image) => {
