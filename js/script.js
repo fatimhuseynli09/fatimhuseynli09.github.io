@@ -212,6 +212,40 @@ if (profileQuest) {
   });
 }
 
+// Replace these starter favorites with your own; add more strings to any list.
+const favoritesByCategory = {
+  cinema: ["Your favorite film goes here", "Add another film you love"],
+  music: ["Your favorite song or artist goes here", "Add a guitar or music favorite"],
+  shows: ["Your favorite show goes here", "Add another show you love"]
+};
+
+document.querySelectorAll("[data-faves-gadget]").forEach((gadget) => {
+  const screen = gadget.querySelector("[data-faves-screen]");
+  const screenLabel = gadget.querySelector("[data-faves-label]");
+  const favoriteText = gadget.querySelector("[data-faves-favorite]");
+  const categoryButtons = [...gadget.querySelectorAll("[data-fave-category]")];
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.faveCategory;
+      const favorites = favoritesByCategory[category];
+      const favorite = favorites.length
+        ? favorites[Math.floor(Math.random() * favorites.length)]
+        : "Add a favorite to this list in js/script.js.";
+
+      categoryButtons.forEach((categoryButton) => {
+        categoryButton.setAttribute("aria-pressed", String(categoryButton === button));
+      });
+
+      screenLabel.textContent = `${button.textContent} · YOUR PICK`;
+      favoriteText.textContent = favorite;
+      screen.classList.remove("is-changing");
+      void screen.offsetWidth;
+      screen.classList.add("is-changing");
+    });
+  });
+});
+
 // Edit these genre lists to add or replace your own movie recommendations.
 const movieRecommendationsByGenre = {
   drama: [
