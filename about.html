@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#bceafa">
-  <meta name="description" content="Get to know Fatima Huseynli, a first-year student at ADA University, through her profile letter, hobbies, and interests.">
+  <meta name="description" content="Explore Fatima Huseynli's interactive deep-sea resume, hobbies, and favorite sea jewels.">
   <title>About — Fatima Huseynli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,169 +30,265 @@
   </header>
 
   <main id="main">
-    <section class="letter-quest container" data-profile-quest aria-labelledby="about-title">
-      <header class="letter-page-heading">
+    <section class="ocean-journey container" data-profile-quest aria-labelledby="about-title">
+      <header class="ocean-page-heading">
         <p class="eyebrow"><span class="status-dot"></span> A LITTLE ABOUT ME</p>
-        <h1 id="about-title">A note from <span class="text-accent">Fatima.</span></h1>
-        <p class="page-intro">Ready to unlock my full potential? Open this letter!</p>
+        <h1 id="about-title">My Deep-Sea <span class="text-accent">Resume.</span></h1>
+        <p class="page-intro">Follow a jellyfish through the ocean to explore my story, one depth at a time.</p>
       </header>
 
-      <div class="letter-shell">
-        <div class="letter-sealed">
-          <span class="letter-seal" aria-hidden="true">✦</span>
-          <div class="letter-sealed-copy">
-            <p class="letter-label">FUTURE ENGINEER'S PROFILE LETTER</p>
-            <h2>Something about me</h2>
-            <p data-letter-teaser>A first-year ADA student, a curious mind, and a few things I love.</p>
-          </div>
-          <div class="letter-actions">
-            <button class="button button-primary letter-open" type="button" data-open-letter>
-              Open Letter <span aria-hidden="true">🪼</span>
-            </button>
-            <a class="skip-animation" href="#letter-content" data-skip-animation>Skip animation</a>
-          </div>
+      <section class="ocean-shell" aria-labelledby="dive-title">
+        <div class="ocean-intro">
+          <p class="eyebrow">GAMIFIED RESUME · FIVE ZONES TO EXPLORE</p>
+          <h2 id="dive-title">Jellyfish Deep-Sea Descent</h2>
+          <p>Choose a checkpoint or dive deeper to reveal the next part of my resume.</p>
         </div>
-
-        <article class="letter-reveal" id="letter-content" data-letter-content aria-labelledby="letter-heading" aria-hidden="true" inert>
-          <div class="letter-letterhead">
-            <span class="letter-label">PROFILE NOTE · ADA UNIVERSITY</span>
-            <span class="letter-stamp" aria-hidden="true">✳</span>
+        <div class="ocean-scene" data-ocean-scene data-depth="-1">
+          <span class="ocean-shimmer" aria-hidden="true"></span>
+          <span class="ocean-bubble ocean-bubble-one" aria-hidden="true"></span>
+          <span class="ocean-bubble ocean-bubble-two" aria-hidden="true"></span>
+          <span class="ocean-bubble ocean-bubble-three" aria-hidden="true"></span>
+          <div class="ocean-depth-readout" aria-live="polite">
+            <span class="depth-readout-label">CURRENT DEPTH</span>
+            <span data-current-depth>Surface · Ready to dive</span>
           </div>
-          <h2 id="letter-heading" tabindex="-1">Hello, I’m Fatima.</h2>
-          <div class="letter-profile">
-            <div class="letter-photo-frame">
-              <img src="images/about-star.jpg" alt="Fatima Huseynli, a first-year student at ADA University" data-profile-image>
-              <span class="photo-caption">A LITTLE STAR MOMENT</span>
+          <svg class="dive-jellyfish" viewBox="0 0 260 320" role="img" aria-labelledby="jellyfish-title jellyfish-description">
+            <title id="jellyfish-title">Translucent glowing jellyfish</title>
+            <desc id="jellyfish-description">A softly pulsing jellyfish with a luminous bell and flowing bioluminescent tentacles.</desc>
+            <defs>
+              <radialGradient id="jelly-bell-gradient" cx="48%" cy="28%" r="74%">
+                <stop offset="0" stop-color="#fff" stop-opacity=".96"/>
+                <stop offset=".34" stop-color="#bafcff" stop-opacity=".88"/>
+                <stop offset=".72" stop-color="#72d9f3" stop-opacity=".58"/>
+                <stop offset="1" stop-color="#7f9df5" stop-opacity=".35"/>
+              </radialGradient>
+              <linearGradient id="jelly-edge-gradient" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#fff" stop-opacity=".96"/>
+                <stop offset=".5" stop-color="#8efaff" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#b1aaff" stop-opacity=".75"/>
+              </linearGradient>
+              <linearGradient id="jelly-tentacle-gradient" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#efffff" stop-opacity=".98"/>
+                <stop offset=".48" stop-color="#75f1ff" stop-opacity=".82"/>
+                <stop offset="1" stop-color="#a1b6ff" stop-opacity=".12"/>
+              </linearGradient>
+              <filter id="jelly-bioluminescence" x="-.6" y="-.6" width="2.2" height="2.2">
+                <feGaussianBlur stdDeviation="7" result="soft-glow"/>
+                <feMerge><feMergeNode in="soft-glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g class="jelly-tentacle tentacle-one" fill="none" stroke="url(#jelly-tentacle-gradient)" stroke-linecap="round" filter="url(#jelly-bioluminescence)">
+              <path d="M72 127c-12 30-7 53 5 71 15 23 6 46-9 70-12 20-7 35-2 47" stroke-width="5"/>
+              <path d="M89 130c-1 29 18 42 13 68-4 23-25 38-18 65" stroke-width="3"/>
+            </g>
+            <g class="jelly-tentacle tentacle-two" fill="none" stroke="url(#jelly-tentacle-gradient)" stroke-linecap="round" filter="url(#jelly-bioluminescence)">
+              <path d="M119 130c-10 29-3 49 12 69 17 23 10 43-1 65-10 19-4 35 7 52" stroke-width="5"/>
+              <path d="M133 132c5 28 26 39 27 62 1 20-17 37-10 61" stroke-width="3"/>
+            </g>
+            <g class="jelly-tentacle tentacle-three" fill="none" stroke="url(#jelly-tentacle-gradient)" stroke-linecap="round" filter="url(#jelly-bioluminescence)">
+              <path d="M163 128c14 27 8 51-4 71-15 24-8 43 7 67 11 18 8 34 1 53" stroke-width="5"/>
+              <path d="M178 126c1 28-14 43-9 67 4 20 24 37 18 61" stroke-width="3"/>
+            </g>
+            <g class="jelly-tentacle tentacle-four" fill="none" stroke="url(#jelly-tentacle-gradient)" stroke-linecap="round" filter="url(#jelly-bioluminescence)">
+              <path d="M198 124c14 30 9 52-5 72-15 22-10 43 4 66 12 19 10 34 3 49" stroke-width="4"/>
+              <path d="M61 123c-17 27-16 51-3 70 15 23 15 39 4 60" stroke-width="3"/>
+            </g>
+            <g class="jelly-bell">
+              <path class="jelly-bell-glow" d="M35 116C38 64 77 30 130 29c54 0 92 34 95 87-10 10-24 13-38 4-16 12-34 13-51 3-17 12-35 12-52 2-17 12-35 11-49-1-2-2-2-5 0-8Z" fill="url(#jelly-bell-gradient)" stroke="url(#jelly-edge-gradient)" stroke-width="3" filter="url(#jelly-bioluminescence)"/>
+              <path d="M49 105c17-41 47-61 81-61 34 0 64 20 81 61" fill="none" stroke="#fff" stroke-opacity=".74" stroke-width="3" stroke-linecap="round"/>
+              <path d="M64 113c10-25 23-39 39-48m56 0c16 9 29 23 39 48" fill="none" stroke="#c7ffff" stroke-opacity=".62" stroke-width="2"/>
+              <path d="M130 48v71m-19-60 11 59m27-59-11 59" fill="none" stroke="#f4ffff" stroke-opacity=".63" stroke-width="2" stroke-linecap="round"/>
+              <path d="M48 118c15-5 23 7 37 2 14-6 21 7 37 2 14-5 23 7 39 2 15-6 23 7 38 1 10-4 17 1 24 3" fill="none" stroke="url(#jelly-edge-gradient)" stroke-width="3" stroke-linecap="round"/>
+              <g class="jelly-lights" fill="#eaffff">
+                <circle cx="82" cy="93" r="3"/><circle cx="101" cy="80" r="2.5"/><circle cx="130" cy="72" r="3"/>
+                <circle cx="157" cy="81" r="2.5"/><circle cx="178" cy="96" r="3"/><circle cx="111" cy="105" r="2"/>
+                <circle cx="148" cy="105" r="2"/>
+              </g>
+            </g>
+          </svg>
+          <span class="ocean-floor" aria-hidden="true"></span>
+        </div>
+        <div class="dive-controls">
+          <div class="depth-checkpoints" role="group" aria-label="Choose a dive depth">
+            <button class="depth-checkpoint" type="button" data-dive-checkpoint="0" aria-pressed="false">0m <span>Sunlight Zone</span></button>
+            <button class="depth-checkpoint" type="button" data-dive-checkpoint="1" aria-pressed="false" disabled>200m <span>Twilight Zone</span></button>
+            <button class="depth-checkpoint" type="button" data-dive-checkpoint="2" aria-pressed="false" disabled>500m <span>Deep Transition Zone</span></button>
+            <button class="depth-checkpoint" type="button" data-dive-checkpoint="3" aria-pressed="false" disabled>1000m <span>Midnight Zone</span></button>
+            <button class="depth-checkpoint" type="button" data-dive-checkpoint="4" aria-pressed="false" disabled>4000m <span>Abyssal Zone</span></button>
+          </div>
+          <button class="button button-primary dive-button" type="button" data-dive-deeper>Dive Deeper</button>
+        </div>
+      </section>
+
+      <section class="quest-dashboard" aria-labelledby="quest-title">
+        <div class="quest-heading">
+          <div>
+            <p class="eyebrow">YOUR LITTLE PROFILE QUEST</p>
+            <h2 id="quest-title">Profile Quest XP Bar</h2>
+          </div>
+          <span class="xp-total"><span data-xp-total>0</span> <span>XP</span></span>
+        </div>
+        <div class="quest-meter" role="progressbar" aria-label="Profile Quest XP" aria-valuemin="0" aria-valuemax="125" aria-valuenow="0">
+          <span class="quest-meter-fill" data-xp-fill></span>
+        </div>
+        <div class="quest-meter-meta"><span data-xp-message>Dive through all five zones to earn XP.</span><span data-xp-label>0 / 125 XP</span></div>
+        <p class="quest-announcement" data-quest-announcement role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="resume-sections" aria-label="Resume sections unlocked by the dive">
+        <article class="resume-panel" data-resume-panel="0" aria-labelledby="resume-bio-title" aria-hidden="true" inert hidden>
+          <span class="resume-depth">01 · SUNLIGHT ZONE</span>
+          <h2 id="resume-bio-title">About Me (Bio)</h2>
+          <p>Replace this paragraph with a short introduction to who you are, what you study, and what you hope to explore.</p>
+          <h3>My Tech Journey</h3>
+          <p><strong>Building This Website:</strong> Describe how you used HTML, CSS, JavaScript, and Git/GitHub to build, improve, and share this portfolio.</p>
+          <p><strong>Learning Python:</strong> Add what you are learning, what you have practiced, and what you would like to build next.</p>
+          <p><strong>Hackathon:</strong> Share the challenge, your role, and what you learned while collaborating with a team.</p>
+        </article>
+        <article class="resume-panel" data-resume-panel="1" aria-labelledby="resume-debate-title" aria-hidden="true" inert hidden>
+          <span class="resume-depth">02 · TWILIGHT ZONE</span>
+          <h2 id="resume-debate-title">Debating &amp; Leadership</h2>
+          <p>Describe your debating experience, the leadership roles you have taken on, and how you collaborate and communicate with a team.</p>
+          <div class="resume-image-grid">
+            <figure class="resume-image-slot"><span>IMAGE SLOT · ADD A DEBATE PHOTO</span></figure>
+            <figure class="resume-image-slot"><span>IMAGE SLOT · ADD A LEADERSHIP PHOTO</span></figure>
+          </div>
+        </article>
+        <article class="resume-panel" data-resume-panel="2" aria-labelledby="resume-music-title" aria-hidden="true" inert hidden>
+          <span class="resume-depth">03 · DEEP TRANSITION ZONE</span>
+          <h2 id="resume-music-title">Music: Choose Your Path</h2>
+          <p>Explore both sides of my music journey. Switch paths to see each editable section.</p>
+          <div class="music-path-tabs" role="tablist" aria-label="Choose a music path">
+            <button id="music-tab-guitar" class="music-path-tab is-selected" type="button" role="tab" aria-selected="true" aria-controls="music-path-guitar" tabindex="0" data-music-tab="guitar">Path A · Playing Instruments</button>
+            <button id="music-tab-genres" class="music-path-tab" type="button" role="tab" aria-selected="false" aria-controls="music-path-genres" tabindex="-1" data-music-tab="genres">Path B · Exploring Genres</button>
+          </div>
+          <section id="music-path-guitar" class="music-path-panel is-selected" role="tabpanel" aria-labelledby="music-tab-guitar" tabindex="0" data-music-panel="guitar">
+            <h3>Path A: Playing Instruments (Electric Guitar)</h3>
+            <p>Add a paragraph about learning electric guitar, techniques or songs you are practicing, and what you hope to play next.</p>
+          </section>
+          <section id="music-path-genres" class="music-path-panel" role="tabpanel" aria-labelledby="music-tab-genres" tabindex="0" data-music-panel="genres" hidden>
+            <h3>Path B: Exploring New Music Genres</h3>
+            <p>Add a paragraph about the genres you are discovering, the sounds you enjoy, and the artists you want to explore.</p>
+          </section>
+        </article>
+        <article class="resume-panel" data-resume-panel="3" aria-labelledby="resume-cinema-title" aria-hidden="true" inert hidden>
+          <span class="resume-depth">04 · MIDNIGHT ZONE</span>
+          <h2 id="resume-cinema-title">Cinema &amp; Storytelling</h2>
+          <p>Write about your love of cinema, the kinds of stories you enjoy, and how films inspire your imagination or creative work.</p>
+        </article>
+        <article class="resume-panel abyss-panel" data-resume-panel="4" aria-labelledby="resume-abyss-title" aria-hidden="true" inert hidden>
+          <span class="resume-depth">05 · ABYSSAL ZONE</span>
+          <h2 id="resume-abyss-title">Other Skills, Interests &amp; Photography</h2>
+          <p>Add a note about your photography, creative skills, and other interests you would like to share.</p>
+          <section class="seabed-showcase" aria-labelledby="seabed-title">
+            <div class="seabed-heading">
+              <p class="eyebrow">RESTING AT THE BOTTOM OF THE SEA</p>
+              <h3 id="seabed-title">Seabed Jewels · Tap to Explore</h3>
             </div>
-            <div class="letter-bio">
-              <p>I’m a first-year student at ADA University, learning by exploring new ideas and turning them into things I can share. I’m curious about technology, enjoy making projects, and believe that asking good questions is one of the best ways to grow.</p>
-              <p>Outside the classroom, I love debating and photography. They help me see a topic from a new angle, notice small details, and tell a story in my own way.</p>
-              <a class="button button-secondary" href="projects.html">See what I’m making <span aria-hidden="true">↗</span></a>
+            <div class="seabed-floor">
+              <div class="seabed-jewels">
+                <button class="seabed-jewel jewel-songs" type="button" data-jewel-open="songs" data-jewel-title="Songs" data-jewel-topic="Songs" aria-haspopup="dialog" aria-label="Open favorite songs">
+                  <svg class="seabed-gem" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs><radialGradient id="song-gem-fill" cx="32%" cy="24%" r="80%"><stop stop-color="#fff"/><stop offset=".28" stop-color="#c5ffff"/><stop offset=".68" stop-color="#58d8e6"/><stop offset="1" stop-color="#2478b2"/></radialGradient></defs>
+                    <ellipse class="gem-shadow" cx="60" cy="104" rx="34" ry="8"/>
+                    <path class="gem-body" d="M60 12 96 33l12 28-21 39H33L12 61l12-28Z" fill="url(#song-gem-fill)"/>
+                    <path class="gem-facet gem-facet-light" d="m60 12 18 29H42Zm-18 29h36l18 20H24Zm-18 20h72L78 91H42Zm18 30h36l-18 13Z"/>
+                    <path class="gem-glint" d="m33 37 17-13 8 4-16 17Z"/>
+                  </svg>
+                  <span class="seabed-jewel-label">01 · SONGS</span>
+                </button>
+                <button class="seabed-jewel jewel-subjects" type="button" data-jewel-open="subjects" data-jewel-title="Subjects" data-jewel-topic="Subjects" aria-haspopup="dialog" aria-label="Open favorite subjects">
+                  <svg class="seabed-gem" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs><radialGradient id="subject-gem-fill" cx="30%" cy="22%" r="82%"><stop stop-color="#fff"/><stop offset=".28" stop-color="#e4faff"/><stop offset=".68" stop-color="#9ebbf0"/><stop offset="1" stop-color="#5a6fae"/></radialGradient></defs>
+                    <ellipse class="gem-shadow" cx="60" cy="104" rx="34" ry="8"/>
+                    <path class="gem-body" d="M60 12 96 33l12 28-21 39H33L12 61l12-28Z" fill="url(#subject-gem-fill)"/>
+                    <path class="gem-facet gem-facet-light" d="m60 12 18 29H42Zm-18 29h36l18 20H24Zm-18 20h72L78 91H42Zm18 30h36l-18 13Z"/>
+                    <path class="gem-glint" d="m33 37 17-13 8 4-16 17Z"/>
+                  </svg>
+                  <span class="seabed-jewel-label">02 · SUBJECTS</span>
+                </button>
+                <button class="seabed-jewel jewel-musicians" type="button" data-jewel-open="musicians" data-jewel-title="Musicians &amp; Bands" data-jewel-topic="Musicians &amp; Bands" aria-haspopup="dialog" aria-label="Open favorite musicians and bands">
+                  <svg class="seabed-gem" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs><radialGradient id="musician-gem-fill" cx="32%" cy="23%" r="82%"><stop stop-color="#fff"/><stop offset=".28" stop-color="#e3fff3"/><stop offset=".68" stop-color="#7bd9b9"/><stop offset="1" stop-color="#258c8c"/></radialGradient></defs>
+                    <ellipse class="gem-shadow" cx="60" cy="104" rx="34" ry="8"/>
+                    <path class="gem-body" d="M60 12 96 33l12 28-21 39H33L12 61l12-28Z" fill="url(#musician-gem-fill)"/>
+                    <path class="gem-facet gem-facet-light" d="m60 12 18 29H42Zm-18 29h36l18 20H24Zm-18 20h72L78 91H42Zm18 30h36l-18 13Z"/>
+                    <path class="gem-glint" d="m33 37 17-13 8 4-16 17Z"/>
+                  </svg>
+                  <span class="seabed-jewel-label">03 · MUSICIANS &amp; BANDS</span>
+                </button>
+                <button class="seabed-jewel jewel-shows" type="button" data-jewel-open="shows" data-jewel-title="Shows &amp; Movies" data-jewel-topic="Shows &amp; Movies" aria-haspopup="dialog" aria-label="Open favorite shows and movies">
+                  <svg class="seabed-gem" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs><radialGradient id="shows-gem-fill" cx="32%" cy="24%" r="82%"><stop stop-color="#fff"/><stop offset=".28" stop-color="#fff3ef"/><stop offset=".68" stop-color="#f4b8cb"/><stop offset="1" stop-color="#b66eb0"/></radialGradient></defs>
+                    <ellipse class="gem-shadow" cx="60" cy="104" rx="34" ry="8"/>
+                    <path class="gem-body" d="M60 12 96 33l12 28-21 39H33L12 61l12-28Z" fill="url(#shows-gem-fill)"/>
+                    <path class="gem-facet gem-facet-light" d="m60 12 18 29H42Zm-18 29h36l18 20H24Zm-18 20h72L78 91H42Zm18 30h36l-18 13Z"/>
+                    <path class="gem-glint" d="m33 37 17-13 8 4-16 17Z"/>
+                  </svg>
+                  <span class="seabed-jewel-label">04 · SHOWS &amp; MOVIES</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <div class="jewel-modal" data-jewel-modal hidden>
+        <section class="jewel-dialog" role="dialog" aria-modal="true" aria-labelledby="jewel-modal-title" tabindex="-1">
+          <button class="jewel-close" type="button" data-jewel-close>Close ✕</button>
+          <p class="eyebrow" data-jewel-modal-kicker>SEA JEWEL · FAVORITE COLLECTION</p>
+          <h2 id="jewel-modal-title" data-jewel-modal-title></h2>
+          <div class="jewel-modal-content">
+            <div class="jewel-topic-content" data-jewel-content="shows" aria-hidden="true" hidden>
+              <h3>Shows &amp; Movies</h3>
+              <figure class="jewel-image-slot">
+                <span class="jewel-image-art" aria-hidden="true">✦</span>
+                <figcaption>IMAGE SLOT · Replace this panel with a favorite photo.</figcaption>
+              </figure>
+              <div class="jewel-editable-list">
+                <h4>Favorite Shows &amp; Movies</h4>
+                <ul><li>[Add a favorite movie here]</li><li>[Add a favorite show here]</li><li>[Add another favorite here]</li></ul>
+              </div>
+              <p class="jewel-note"><strong>Notes:</strong> [Add why you love these stories, characters, or scenes.]</p>
+            </div>
+            <div class="jewel-topic-content" data-jewel-content="songs" aria-hidden="true" hidden>
+              <h3>Songs</h3>
+              <figure class="jewel-image-slot">
+                <span class="jewel-image-art" aria-hidden="true">♫</span>
+                <figcaption>IMAGE SLOT · Replace this panel with a favorite photo.</figcaption>
+              </figure>
+              <div class="jewel-editable-list">
+                <h4>Favorite Songs</h4>
+                <ul><li>[Add a favorite song here]</li><li>[Add another song here]</li><li>[Add an album or playlist here]</li></ul>
+              </div>
+              <p class="jewel-note"><strong>Notes:</strong> [Add a lyric, memory, or mood that makes these songs special.]</p>
+            </div>
+            <div class="jewel-topic-content" data-jewel-content="musicians" aria-hidden="true" hidden>
+              <h3>Musicians &amp; Bands</h3>
+              <figure class="jewel-image-slot">
+                <span class="jewel-image-art" aria-hidden="true">❋</span>
+                <figcaption>IMAGE SLOT · Replace this panel with a favorite photo.</figcaption>
+              </figure>
+              <div class="jewel-editable-list">
+                <h4>Favorite Musicians &amp; Bands</h4>
+                <ul><li>[Add a favorite musician here]</li><li>[Add a favorite band here]</li><li>[Add another artist here]</li></ul>
+              </div>
+              <p class="jewel-note"><strong>Notes:</strong> [Add what you enjoy about their music or performances.]</p>
+            </div>
+            <div class="jewel-topic-content" data-jewel-content="subjects" aria-hidden="true" hidden>
+              <h3>Subjects</h3>
+              <figure class="jewel-image-slot">
+                <span class="jewel-image-art" aria-hidden="true">✧</span>
+                <figcaption>IMAGE SLOT · Replace this panel with a favorite photo.</figcaption>
+              </figure>
+              <div class="jewel-editable-list">
+                <h4>Favorite Subjects</h4>
+                <ul><li>[Add a favorite subject here]</li><li>[Add another subject here]</li><li>[Add a topic you want to explore here]</li></ul>
+              </div>
+              <p class="jewel-note"><strong>Notes:</strong> [Add what you enjoy learning or creating in these subjects.]</p>
             </div>
           </div>
-
-          <section class="web-journey-card" aria-labelledby="web-journey-title">
-            <div class="web-journey-heading">
-              <p class="eyebrow">LEARNING BY BUILDING</p>
-              <h3 id="web-journey-title">My Tech Journey 💻</h3>
-            </div>
-            <p>I built this portfolio with HTML for structure, CSS for styling, and JavaScript for interactive details. Git and GitHub help me track changes and share my work.</p>
-            <p>I’m learning Python and enjoying how it helps me think through problems one step at a time. I’m excited to keep practicing and see what I can make with it.</p>
-            <p>Taking part in a hackathon gave me a chance to collaborate, share ideas, and build something under a deadline. It made me even more curious about what a team can create together.</p>
-            <ul class="journey-tools" aria-label="Tools and technologies used">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git &amp; GitHub</li><li>Python</li><li>Hackathons</li>
-            </ul>
-          </section>
-
-          <section class="quest-dashboard" aria-labelledby="quest-title">
-            <div class="quest-heading">
-              <div>
-                <p class="eyebrow">YOUR LITTLE PROFILE QUEST</p>
-                <h3 id="quest-title">Profile Quest XP Bar</h3>
-              </div>
-              <span class="xp-total"><span data-xp-total>0</span> <span>XP</span></span>
-            </div>
-            <div class="quest-meter" role="progressbar" aria-label="Profile Quest XP" aria-valuemin="0" aria-valuemax="125" aria-valuenow="0">
-              <span class="quest-meter-fill" data-xp-fill></span>
-            </div>
-            <div class="quest-meter-meta"><span data-xp-message>Open the letter and explore all four hobby cards to earn XP.</span><span data-xp-label>0 / 125 XP</span></div>
-            <p class="quest-announcement" data-quest-announcement role="status" aria-live="polite"></p>
-          </section>
-
-          <section class="hobbies-section" aria-labelledby="hobbies-title">
-            <div class="hobbies-heading">
-              <div>
-                <p class="eyebrow">AFTER CLASS, TOO</p>
-                <h3 id="hobbies-title">Other Skills &amp; Hobbies</h3>
-              </div>
-              <span class="hobby-hint">Choose a card · +25 XP</span>
-            </div>
-            <div class="hobbies-grid">
-              <button class="hobby-card" type="button" data-hobby="debating" aria-pressed="false">
-                <span class="hobby-card-heading">
-                  <span class="hobby-number">01 / SPEAK UP</span>
-                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
-                </span>
-                <span class="hobby-title">Debating</span>
-                <span class="hobby-description">I enjoy building a case, listening closely, and discovering a fresh perspective.</span>
-                <span class="hobby-gallery hobby-gallery-two">
-                  <img src="images/debate1.jpg" alt="Fatima taking part in a debate" data-profile-image>
-                  <img src="images/debate2.jpg" alt="A second moment from Fatima’s debating activities" data-profile-image>
-                </span>
-              </button>
-              <button class="hobby-card" type="button" data-hobby="music" aria-pressed="false">
-                <span class="hobby-card-heading">
-                  <span class="hobby-number">02 / FIND THE RHYTHM</span>
-                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
-                </span>
-                <span class="hobby-title">Music</span>
-                <span class="hobby-description">Music is a favorite way to recharge, find a mood, and add a little rhythm to the day.</span>
-                <span class="hobby-artwork music-art" aria-hidden="true"><span>♫</span><i></i><i></i><i></i></span>
-              </button>
-              <button class="hobby-card" type="button" data-hobby="cinema" aria-pressed="false">
-                <span class="hobby-card-heading">
-                  <span class="hobby-number">03 / A STORY ON SCREEN</span>
-                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
-                </span>
-                <span class="hobby-title">Cinema</span>
-                <span class="hobby-description">I love getting swept into a story and noticing the details that make a film memorable.</span>
-                <span class="hobby-artwork cinema-art" aria-hidden="true"><span>▶</span><i></i><i></i></span>
-              </button>
-              <button class="hobby-card" type="button" data-hobby="more" aria-pressed="false">
-                <span class="hobby-card-heading">
-                  <span class="hobby-number">04 / A LITTLE OF EVERYTHING</span>
-                  <span class="hobby-reward" data-hobby-reward>+25 XP</span>
-                </span>
-                <span class="hobby-title">Honorable Mentions &amp; More</span>
-                <span class="hobby-description">Photography, little discoveries, and room for the next thing that catches my eye.</span>
-                <span class="hobby-gallery hobby-gallery-three">
-                  <img src="images/photo1.jpg" alt="Photograph by Fatima, photo one" data-profile-image>
-                  <img src="images/photo2.jpg" alt="Photograph by Fatima, photo two" data-profile-image>
-                  <img src="images/photo3.jpg" alt="Photograph by Fatima, photo three" data-profile-image>
-                </span>
-                <span class="other-interests">More interests to come ✧</span>
-              </button>
-            </div>
-          </section>
-
-          <section class="faves-gadget" data-faves-gadget aria-labelledby="faves-gadget-title">
-            <div class="faves-gadget-heading">
-              <p class="eyebrow">A POCKET-SIZED FAVORITE FINDER</p>
-              <h3 id="faves-gadget-title">Fatima's Faves Gadget 🐾</h3>
-            </div>
-            <div class="gadget-shell">
-              <div class="gadget-topline" aria-hidden="true"><span>FATIMA-01</span><span>✦ PET MODE ✦</span></div>
-              <div class="gadget-screen" data-faves-screen>
-                <span class="gadget-pet" aria-hidden="true">(ᵔᴥᵔ)</span>
-                <p class="gadget-screen-label" data-faves-label>READY TO PLAY</p>
-                <p class="gadget-favorite" data-faves-favorite aria-live="polite">Choose a button to reveal a fave!</p>
-              </div>
-              <div class="gadget-buttons" role="group" aria-label="Choose a favorite category">
-                <button class="gadget-button" type="button" data-fave-category="cinema" aria-pressed="false">Songs</button>
-                <button class="gadget-button" type="button" data-fave-category="music" aria-pressed="false">Movies &amp; Shows</button>
-                <button class="gadget-button" type="button" data-fave-category="shows" aria-pressed="false">Subjects</button>
-                <button class="gadget-button" type="button" data-fave-category="shows" aria-pressed="false">Musicians &amp; Bands</button>
-              </div>
-              <p class="gadget-note">Edit the starter favorites in <code>js/script.js</code> to make this gadget yours.</p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-    <section class="site-rating container" data-site-rating aria-labelledby="site-rating-title">
-      <div class="site-rating-copy">
-        <p class="eyebrow">A LITTLE LOVE FOR THIS CORNER OF THE WEB ͙͘͡★ </p>
-        <h2 id="site-rating-title">˗ˏˋ Rate My Website  ˎˊ˗ </h2>
-      </div>
-      <div class="rating-interaction">
-        <div class="rating-stars" role="group" aria-label="Rate my website from one to five stars">
-          <button class="rating-star" type="button" aria-label="1 star" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="2 stars" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="3 stars" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="4 stars" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="5 stars" aria-pressed="false" data-rating-star>★</button>
-        </div>
-        <p class="rating-note" data-rating-note role="status" aria-live="polite" hidden>don't be sad you can't rate it lower! be happy you made me happy! :3</p>
+        </section>
       </div>
     </section>
   </main>

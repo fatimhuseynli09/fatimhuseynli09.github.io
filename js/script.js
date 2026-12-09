@@ -81,170 +81,203 @@ document.querySelectorAll("[data-profile-image]").forEach((image) => {
 const profileQuest = document.querySelector("[data-profile-quest]");
 
 if (profileQuest) {
-  const letterShell = profileQuest.querySelector(".letter-shell");
-  const letterContent = profileQuest.querySelector("[data-letter-content]");
-  const letterHeading = profileQuest.querySelector("#letter-heading");
-  const openLetterButton = profileQuest.querySelector("[data-open-letter]");
-  const skipAnimationLink = profileQuest.querySelector("[data-skip-animation]");
+  const oceanScene = profileQuest.querySelector("[data-ocean-scene]");
+  const currentDepth = profileQuest.querySelector("[data-current-depth]");
+  const diveButton = profileQuest.querySelector("[data-dive-deeper]");
+  const checkpoints = [...profileQuest.querySelectorAll("[data-dive-checkpoint]")];
+  const resumePanels = [...profileQuest.querySelectorAll("[data-resume-panel]")];
   const xpTotal = profileQuest.querySelector("[data-xp-total]");
   const xpFill = profileQuest.querySelector("[data-xp-fill]");
   const xpMeter = profileQuest.querySelector(".quest-meter");
   const xpLabel = profileQuest.querySelector("[data-xp-label]");
   const xpMessage = profileQuest.querySelector("[data-xp-message]");
   const questAnnouncement = profileQuest.querySelector("[data-quest-announcement]");
-  const hobbyCards = profileQuest.querySelectorAll("[data-hobby]");
+  const diveZones = [
+    "0m Sunlight Zone",
+    "200m Twilight Zone",
+    "500m Deep Transition Zone",
+    "1000m Midnight Zone",
+    "4000m Abyssal Zone"
+  ];
   const maximumXP = 125;
-  const claimedRewards = new Set();
+  let deepestZone = -1;
+  let activeZone = -1;
   let totalXP = 0;
-  let letterOpened = false;
 
   const updateQuestDisplay = () => {
     xpTotal.textContent = String(totalXP);
     xpFill.style.width = `${(totalXP / maximumXP) * 100}%`;
+    xpMeter.setAttribute("aria-valuemax", String(maximumXP));
     xpMeter.setAttribute("aria-valuenow", String(totalXP));
     xpLabel.textContent = `${totalXP} / ${maximumXP} XP`;
     xpMessage.textContent = totalXP === maximumXP
       ? "Profile quest complete — all XP collected!"
-      : "Open the letter and explore all four hobby cards to earn XP.";
+      : "Dive through all five ocean zones to earn XP.";
   };
 
-  const createBubbleBurst = (origin) => {
-    const burst = document.createElement("div");
-    const originRect = origin.getBoundingClientRect();
-    const shellRect = letterShell.getBoundingClientRect();
-    const paths = [
-      [-105, -54], [-76, -118], [-28, -146], [24, -127],
-      [79, -108], [116, -57], [137, 4], [109, 65],
-      [65, 109], [13, 135], [-43, 111], [-101, 74],
-      [-139, 16], [-132, -35], [42, 48], [-52, 30]
-    ];
-
-    burst.className = "letter-burst";
-    burst.setAttribute("aria-hidden", "true");
-    burst.style.setProperty("--burst-origin-x", `${originRect.left + originRect.width / 2 - shellRect.left}px`);
-    burst.style.setProperty("--burst-origin-y", `${originRect.top + originRect.height / 2 - shellRect.top}px`);
-
-    paths.forEach((path, index) => {
-      const bubble = document.createElement("span");
-      const size = 12 + (index % 4) * 5;
-      bubble.className = "letter-burst-bubble";
-      bubble.style.setProperty("--bubble-size", `${size}px`);
-      bubble.style.setProperty("--bubble-x", `${path[0]}px`);
-      bubble.style.setProperty("--bubble-y", `${path[1]}px`);
-      bubble.style.setProperty("--bubble-delay", `${(index % 4) * 35}ms`);
-      burst.append(bubble);
+  const updateDiveControls = () => {
+    checkpoints.forEach((checkpoint) => {
+      const zone = Number(checkpoint.dataset.diveCheckpoint);
+      checkpoint.disabled = zone > deepestZone + 1;
+      checkpoint.classList.toggle("is-current", zone === activeZone);
+      checkpoint.classList.toggle("is-visited", zone <= deepestZone);
+      checkpoint.setAttribute("aria-pressed", String(zone === activeZone));
     });
-
-    letterShell.append(burst);
-    window.setTimeout(() => burst.remove(), 1500);
+    diveButton.disabled = deepestZone >= diveZones.length - 1;
+    diveButton.textContent = diveButton.disabled ? "Abyss explored ✨" : "Dive Deeper 🪼";
   };
 
-  letterContent.addEventListener("transitionend", (event) => {
-    if (event.target !== letterContent || event.propertyName !== "transform") {
+  const diveToZone = (zone) => {
+    if (zone < 0 || zone > deepestZone + 1 || zone >= diveZones.length) {
       return;
     }
 
-    profileQuest.classList.remove("is-opening");
-    profileQuest.classList.add("is-settled");
-  });
+    activeZone = zone;
+    oceanScene.dataset.depth = String(zone);
+    currentDepth.textContent = diveZones[zone];
 
-  const openLetter = (skipAnimation) => {
-    if (letterOpened) {
-      return;
+    const isNewZone = zone > deepestZone;
+    if (isNewZone) {
+      deepestZone = zone;
+      totalXP += 25;
+
+      resumePanels.forEach((panel) => {
+        if (Number(panel.dataset.resumePanel) <= deepestZone) {
+          panel.hidden = false;
+          panel.removeAttribute("inert");
+          panel.setAttribute("aria-hidden", "false");
+          panel.classList.add("is-unlocked");
+        }
+      });
     }
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!skipAnimation && !reducedMotion) {
-      createBubbleBurst(openLetterButton);
-    }
-
-    letterOpened = true;
-    if (skipAnimation || reducedMotion) {
-      profileQuest.classList.add("is-skip-motion", "is-settled");
-    } else {
-      profileQuest.classList.add("is-opening");
-    }
-    profileQuest.classList.add("is-open");
-    letterContent.removeAttribute("inert");
-    letterContent.setAttribute("aria-hidden", "false");
-    openLetterButton.hidden = true;
-    skipAnimationLink.hidden = true;
-    profileQuest.querySelector(".letter-label").textContent = "PROFILE LETTER · OPENED";
-    profileQuest.querySelector("[data-letter-teaser]").textContent = "Your profile story is ready below.";
-
-    totalXP += 25;
-    claimedRewards.add("letter");
+    updateDiveControls();
     updateQuestDisplay();
-    questAnnouncement.textContent = "Letter opened! +25 XP.";
-
-    window.requestAnimationFrame(() => {
-      letterHeading.focus({ preventScroll: true });
-      if (skipAnimation) {
-        letterHeading.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    });
+    questAnnouncement.textContent = isNewZone
+      ? `Reached ${diveZones[zone]}! +25 XP. A new resume section is unlocked.`
+      : `Back at ${diveZones[zone]}. XP for this checkpoint was already collected.`;
   };
 
-  openLetterButton.addEventListener("click", () => openLetter(false));
-  skipAnimationLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    openLetter(true);
+  diveButton.addEventListener("click", () => {
+    if (!diveButton.disabled) {
+      diveToZone(deepestZone + 1);
+    }
   });
 
-  hobbyCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const hobby = card.dataset.hobby;
-      const isFirstVisit = !claimedRewards.has(hobby);
-
-      if (isFirstVisit) {
-        claimedRewards.add(hobby);
-        totalXP += 25;
-        card.classList.add("is-claimed");
-        card.setAttribute("aria-pressed", "true");
-        card.querySelector("[data-hobby-reward]").textContent = "XP collected";
-      }
-
-      updateQuestDisplay();
-      questAnnouncement.textContent = isFirstVisit
-        ? `${card.querySelector(".hobby-title").textContent} explored! +25 XP.`
-        : "XP already collected for this hobby.";
+  checkpoints.forEach((checkpoint) => {
+    checkpoint.addEventListener("click", () => {
+      diveToZone(Number(checkpoint.dataset.diveCheckpoint));
     });
   });
+
 }
 
-// Replace these starter favorites with your own; add more strings to any list.
-const favoritesByCategory = {
-  cinema: ["Your favorite film goes here", "Add another film you love"],
-  music: ["Your favorite song or artist goes here", "Add a guitar or music favorite"],
-  shows: ["Your favorite show goes here", "Add another show you love"]
+const musicTabs = [...document.querySelectorAll("[data-music-tab]")];
+const musicPanels = [...document.querySelectorAll("[data-music-panel]")];
+
+const selectMusicPath = (selectedTab, moveFocus = false) => {
+  musicTabs.forEach((tab) => {
+    const isSelected = tab === selectedTab;
+    tab.setAttribute("aria-selected", String(isSelected));
+    tab.tabIndex = isSelected ? 0 : -1;
+    tab.classList.toggle("is-selected", isSelected);
+  });
+  musicPanels.forEach((panel) => {
+    const isSelected = panel.dataset.musicPanel === selectedTab.dataset.musicTab;
+    panel.hidden = !isSelected;
+    panel.classList.toggle("is-selected", isSelected);
+  });
+  if (moveFocus) {
+    selectedTab.focus();
+  }
 };
 
-document.querySelectorAll("[data-faves-gadget]").forEach((gadget) => {
-  const screen = gadget.querySelector("[data-faves-screen]");
-  const screenLabel = gadget.querySelector("[data-faves-label]");
-  const favoriteText = gadget.querySelector("[data-faves-favorite]");
-  const categoryButtons = [...gadget.querySelectorAll("[data-fave-category]")];
+musicTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectMusicPath(tab));
+  tab.addEventListener("keydown", (event) => {
+    let nextIndex;
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % musicTabs.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + musicTabs.length) % musicTabs.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = musicTabs.length - 1;
+    } else {
+      return;
+    }
 
-  categoryButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const category = button.dataset.faveCategory;
-      const favorites = favoritesByCategory[category];
-      const favorite = favorites.length
-        ? favorites[Math.floor(Math.random() * favorites.length)]
-        : "Add a favorite to this list in js/script.js.";
-
-      categoryButtons.forEach((categoryButton) => {
-        categoryButton.setAttribute("aria-pressed", String(categoryButton === button));
-      });
-
-      screenLabel.textContent = `${button.textContent} · YOUR PICK`;
-      favoriteText.textContent = favorite;
-      screen.classList.remove("is-changing");
-      void screen.offsetWidth;
-      screen.classList.add("is-changing");
-    });
+    event.preventDefault();
+    selectMusicPath(musicTabs[nextIndex], true);
   });
 });
+
+const jewelModal = document.querySelector("[data-jewel-modal]");
+
+if (jewelModal) {
+  const jewelDialog = jewelModal.querySelector(".jewel-dialog");
+  const jewelModalTitle = jewelModal.querySelector("[data-jewel-modal-title]");
+  const jewelModalKicker = jewelModal.querySelector("[data-jewel-modal-kicker]");
+  const jewelCloseButton = jewelModal.querySelector("[data-jewel-close]");
+  const jewelPanels = [...jewelModal.querySelectorAll("[data-jewel-content]")];
+  const jewelTriggers = document.querySelectorAll("[data-jewel-open]");
+  let activeJewelTrigger;
+  let closeTimer;
+
+  const closeJewelModal = () => {
+    if (jewelModal.hidden) {
+      return;
+    }
+
+    jewelModal.classList.remove("is-visible");
+    window.clearTimeout(closeTimer);
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+    closeTimer = window.setTimeout(() => {
+      jewelModal.hidden = true;
+      document.body.classList.remove("jewel-modal-open");
+      activeJewelTrigger.focus();
+    }, delay);
+  };
+
+  jewelTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      window.clearTimeout(closeTimer);
+      activeJewelTrigger = trigger;
+      jewelPanels.forEach((panel) => {
+        const isSelected = panel.dataset.jewelContent === trigger.dataset.jewelOpen;
+        panel.hidden = !isSelected;
+        panel.setAttribute("aria-hidden", String(!isSelected));
+      });
+      jewelModalTitle.textContent = trigger.dataset.jewelTopic;
+      jewelModalKicker.textContent = `${trigger.dataset.jewelTitle} · FAVORITE COLLECTION`;
+      jewelModal.hidden = false;
+      document.body.classList.add("jewel-modal-open");
+      window.requestAnimationFrame(() => {
+        jewelModal.classList.add("is-visible");
+        jewelCloseButton.focus();
+      });
+    });
+  });
+
+  jewelCloseButton.addEventListener("click", closeJewelModal);
+  jewelModal.addEventListener("click", (event) => {
+    if (event.target === jewelModal) {
+      closeJewelModal();
+    }
+  });
+  jewelDialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeJewelModal();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      event.preventDefault();
+      jewelCloseButton.focus();
+    }
+  });
+}
 
 // Edit these genre lists to add or replace your own movie recommendations.
 const movieRecommendationsByGenre = {
