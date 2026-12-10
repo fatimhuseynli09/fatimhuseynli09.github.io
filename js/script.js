@@ -82,6 +82,7 @@ const profileQuest = document.querySelector("[data-profile-quest]");
 
 if (profileQuest) {
   const oceanScene = profileQuest.querySelector("[data-ocean-scene]");
+  const diveSwimmer = profileQuest.querySelector("[data-dive-swimmer]");
   const currentDepth = profileQuest.querySelector("[data-current-depth]");
   const diveButton = profileQuest.querySelector("[data-dive-deeper]");
   const checkpoints = [...profileQuest.querySelectorAll("[data-dive-checkpoint]")];
@@ -134,6 +135,7 @@ if (profileQuest) {
 
     activeZone = zone;
     oceanScene.dataset.depth = String(zone);
+    diveSwimmer.style.setProperty("--jellyfish-descent", `${zone * 30}px`);
     currentDepth.textContent = diveZones[zone];
 
     const isNewZone = zone > deepestZone;
