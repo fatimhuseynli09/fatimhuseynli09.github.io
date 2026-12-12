@@ -1,3 +1,81 @@
+const navEntry = performance.getEntriesByType("navigation")[0];
+const isReload = navEntry?.type === "reload";
+let isFirstVisit = false;
+
+try {
+  const hasVisitedSite = sessionStorage.getItem("visited") !== null;
+  sessionStorage.setItem("visited", "true");
+  isFirstVisit = navEntry?.type === "navigate" && !hasVisitedSite;
+} catch (error) {
+  console.warn("The intro splash could not access session storage.", error);
+}
+
+if (isReload || isFirstVisit) {
+  const introSplash = document.createElement("section");
+  introSplash.className = "intro-splash";
+  introSplash.setAttribute("aria-label", "Welcome to Fatima Huseynli's website");
+
+  const introMedia = document.createElement("div");
+  introMedia.className = "intro-splash-media";
+
+  const introVideo = document.createElement("video");
+  introVideo.className = "intro-splash-video";
+  introVideo.src = "images/intro.mp4";
+  introVideo.autoplay = true;
+  introVideo.muted = true;
+  introVideo.playsInline = true;
+  introVideo.setAttribute("aria-hidden", "true");
+  introVideo.tabIndex = -1;
+
+  const introCopy = document.createElement("div");
+  introCopy.className = "intro-splash-copy";
+  const introTitle = document.createElement("h1");
+  introTitle.textContent = "Fatima Huseynli";
+  const introMessage = document.createElement("p");
+  introMessage.textContent = isReload
+    ? "Continue from where you left off ⊹ ࣪ ˖ ໒꒱"
+    : "Welcome ⊹ ࣪ ˖ ໒꒱";
+  introCopy.append(introTitle, introMessage);
+
+  const skipButton = document.createElement("button");
+  skipButton.className = "intro-splash-skip";
+  skipButton.type = "button";
+  skipButton.textContent = "Skip ✕";
+
+  introMedia.append(introVideo, introCopy);
+  introSplash.append(introMedia, skipButton);
+  document.body.prepend(introSplash);
+  document.body.classList.add("intro-splash-open");
+
+  let introTimeout;
+  let copyTimeout;
+  let isClosing = false;
+
+  const closeIntroSplash = () => {
+    if (isClosing) {
+      return;
+    }
+
+    isClosing = true;
+    window.clearTimeout(introTimeout);
+    window.clearTimeout(copyTimeout);
+    introSplash.classList.add("is-leaving");
+    introSplash.setAttribute("aria-hidden", "true");
+
+    window.setTimeout(() => {
+      document.body.classList.remove("intro-splash-open");
+      introSplash.remove();
+    }, 450);
+  };
+
+  copyTimeout = window.setTimeout(() => {
+    introCopy.classList.add("is-visible");
+  }, 700);
+  introTimeout = window.setTimeout(closeIntroSplash, 2500);
+  introVideo.addEventListener("ended", closeIntroSplash, { once: true });
+  skipButton.addEventListener("click", closeIntroSplash);
+}
+
 const menuButton = document.querySelector(".nav-toggle");
 const navigation = document.querySelector(".nav-links");
 
@@ -81,89 +159,133 @@ document.querySelectorAll("[data-profile-image]").forEach((image) => {
 const profileQuest = document.querySelector("[data-profile-quest]");
 
 if (profileQuest) {
+  const landing = profileQuest.querySelector("[data-dive-landing]");
+  const startButton = profileQuest.querySelector("[data-start-dive]");
+  const diveExperience = profileQuest.querySelector("[data-dive-experience]");
   const oceanScene = profileQuest.querySelector("[data-ocean-scene]");
   const diveSwimmer = profileQuest.querySelector("[data-dive-swimmer]");
   const currentDepth = profileQuest.querySelector("[data-current-depth]");
-  const diveButton = profileQuest.querySelector("[data-dive-deeper]");
+  const currentZone = profileQuest.querySelector("[data-current-zone]");
+  const depthHelper = profileQuest.querySelector("[data-depth-helper]");
   const checkpoints = [...profileQuest.querySelectorAll("[data-dive-checkpoint]")];
-  const resumePanels = [...profileQuest.querySelectorAll("[data-resume-panel]")];
+  const nextZoneButtons = [...profileQuest.querySelectorAll("[data-next-zone]")];
+  const exploreSeabedButton = profileQuest.querySelector("[data-explore-seabed]");
+  const zoneCards = [...profileQuest.querySelectorAll("[data-zone-card]")];
+  const musicChoices = profileQuest.querySelector("[data-music-bubbles]");
+  const musicChoiceButtons = [...profileQuest.querySelectorAll("[data-music-choice]")];
+  const musicResult = profileQuest.querySelector("[data-music-result]");
+  const musicCards = [...profileQuest.querySelectorAll("[data-music-card]")];
+  const musicBackButton = profileQuest.querySelector("[data-music-back]");
+  const seabedShowcase = profileQuest.querySelector("[data-seabed-showcase]");
   const xpTotal = profileQuest.querySelector("[data-xp-total]");
   const xpFill = profileQuest.querySelector("[data-xp-fill]");
   const xpMeter = profileQuest.querySelector(".quest-meter");
   const xpLabel = profileQuest.querySelector("[data-xp-label]");
   const xpMessage = profileQuest.querySelector("[data-xp-message]");
   const questAnnouncement = profileQuest.querySelector("[data-quest-announcement]");
-  const diveZones = [
-    "0m Sunlight Zone",
-    "200m Twilight Zone",
-    "500m Deep Transition Zone",
-    "1000m Midnight Zone",
-    "4000m Abyssal Zone"
-  ];
+  const depthLabels = ["0m", "200m", "500m", "1000m", "4000m"];
+  const zoneNames = ["Sunlight Zone", "Twilight Zone", "Dark Twilight Zone", "Midnight Zone", "Abyssal Zone"];
+  const diveZones = depthLabels.map((depth, index) => `${depth} · ${zoneNames[index]}`);
   const maximumXP = 125;
-  let deepestZone = -1;
   let activeZone = -1;
   let totalXP = 0;
+  let pathRevealTimeout;
+  const visitedZones = new Set();
 
   const updateQuestDisplay = () => {
     xpTotal.textContent = String(totalXP);
     xpFill.style.width = `${(totalXP / maximumXP) * 100}%`;
-    xpMeter.setAttribute("aria-valuemax", String(maximumXP));
     xpMeter.setAttribute("aria-valuenow", String(totalXP));
     xpLabel.textContent = `${totalXP} / ${maximumXP} XP`;
     xpMessage.textContent = totalXP === maximumXP
       ? "Profile quest complete — all XP collected!"
-      : "Dive through all five ocean zones to earn XP.";
+      : "Explore each ocean depth to earn XP.";
   };
 
-  const updateDiveControls = () => {
-    checkpoints.forEach((checkpoint) => {
-      const zone = Number(checkpoint.dataset.diveCheckpoint);
-      checkpoint.disabled = zone > deepestZone + 1;
-      checkpoint.classList.toggle("is-current", zone === activeZone);
-      checkpoint.classList.toggle("is-visited", zone <= deepestZone);
-      checkpoint.setAttribute("aria-pressed", String(zone === activeZone));
+  const setPanelVisibility = (panel, isVisible) => {
+    panel.hidden = !isVisible;
+    panel.setAttribute("aria-hidden", String(!isVisible));
+    if (isVisible) {
+      panel.removeAttribute("inert");
+    } else {
+      panel.setAttribute("inert", "");
+    }
+  };
+
+  const resetMusicPath = () => {
+    window.clearTimeout(pathRevealTimeout);
+    musicChoices.hidden = true;
+    musicChoices.classList.remove("is-visible");
+    musicResult.hidden = true;
+    musicResult.classList.remove("is-visible");
+    musicResult.setAttribute("aria-hidden", "true");
+    musicCards.forEach((card) => setPanelVisibility(card, false));
+    musicChoiceButtons.forEach((button) => {
+      button.disabled = false;
+      button.setAttribute("aria-pressed", "false");
     });
-    diveButton.disabled = deepestZone >= diveZones.length - 1;
-    diveButton.textContent = diveButton.disabled ? "Abyss explored ✨" : "Dive Deeper 🪼";
+    diveSwimmer.style.setProperty("--jellyfish-target-x", "0px");
+    diveSwimmer.style.setProperty("--jellyfish-target-y", "0px");
+    oceanScene.removeAttribute("data-music-path");
   };
 
   const diveToZone = (zone) => {
-    if (zone < 0 || zone > deepestZone + 1 || zone >= diveZones.length) {
+    if (!Number.isInteger(zone) || zone < 0 || zone >= diveZones.length) {
       return;
     }
 
+    resetMusicPath();
     activeZone = zone;
     oceanScene.dataset.depth = String(zone);
-    diveSwimmer.style.setProperty("--jellyfish-descent", `${zone * 30}px`);
-    currentDepth.textContent = diveZones[zone];
+    diveExperience.dataset.depth = String(zone);
+    diveSwimmer.style.setProperty("--jellyfish-descent", `${zone * 5}vh`);
+    currentDepth.textContent = depthLabels[zone];
+    currentZone.textContent = zoneNames[zone];
+    depthHelper.hidden = zone !== 0;
 
-    const isNewZone = zone > deepestZone;
+    const isNewZone = !visitedZones.has(zone);
     if (isNewZone) {
-      deepestZone = zone;
+      visitedZones.add(zone);
       totalXP += 25;
+    }
 
-      resumePanels.forEach((panel) => {
-        if (Number(panel.dataset.resumePanel) <= deepestZone) {
-          panel.hidden = false;
-          panel.removeAttribute("inert");
-          panel.setAttribute("aria-hidden", "false");
-          panel.classList.add("is-unlocked");
+    checkpoints.forEach((checkpoint) => {
+      const checkpointZone = Number(checkpoint.dataset.diveCheckpoint);
+      checkpoint.classList.toggle("is-current", checkpointZone === activeZone);
+      checkpoint.classList.toggle("is-visited", visitedZones.has(checkpointZone));
+      checkpoint.setAttribute("aria-pressed", String(checkpointZone === activeZone));
+    });
+    zoneCards.forEach((card) => {
+      const isVisible = Number(card.dataset.zoneCard) === zone;
+      setPanelVisibility(card, isVisible);
+      card.classList.toggle("is-unlocked", isVisible);
+    });
+    if (zone === 4) {
+      setPanelVisibility(seabedShowcase, true);
+      window.requestAnimationFrame(() => {
+        if (activeZone === 4) {
+          seabedShowcase.classList.add("is-visible");
         }
       });
+    } else {
+      seabedShowcase.classList.remove("is-visible");
+      setPanelVisibility(seabedShowcase, false);
     }
-
-    updateDiveControls();
+    musicChoices.hidden = zone !== 2;
+    if (zone === 2) {
+      window.requestAnimationFrame(() => musicChoices.classList.add("is-visible"));
+    }
     updateQuestDisplay();
     questAnnouncement.textContent = isNewZone
-      ? `Reached ${diveZones[zone]}! +25 XP. A new resume section is unlocked.`
-      : `Back at ${diveZones[zone]}. XP for this checkpoint was already collected.`;
+      ? `Reached ${diveZones[zone]}! +25 XP.`
+      : `Returned to ${diveZones[zone]}.`;
   };
 
-  diveButton.addEventListener("click", () => {
-    if (!diveButton.disabled) {
-      diveToZone(deepestZone + 1);
-    }
+  startButton.addEventListener("click", () => {
+    landing.hidden = true;
+    diveExperience.hidden = false;
+    diveToZone(0);
+    checkpoints[0].focus({ preventScroll: true });
   });
 
   checkpoints.forEach((checkpoint) => {
@@ -172,55 +294,83 @@ if (profileQuest) {
     });
   });
 
-}
-
-const musicTabs = [...document.querySelectorAll("[data-music-tab]")];
-const musicPanels = [...document.querySelectorAll("[data-music-panel]")];
-
-const selectMusicPath = (selectedTab, moveFocus = false) => {
-  musicTabs.forEach((tab) => {
-    const isSelected = tab === selectedTab;
-    tab.setAttribute("aria-selected", String(isSelected));
-    tab.tabIndex = isSelected ? 0 : -1;
-    tab.classList.toggle("is-selected", isSelected);
+  nextZoneButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const nextZone = Number(button.dataset.nextZone);
+      diveToZone(nextZone);
+      const nextCheckpoint = checkpoints.find((checkpoint) => Number(checkpoint.dataset.diveCheckpoint) === nextZone);
+      if (nextCheckpoint) {
+        nextCheckpoint.focus({ preventScroll: true });
+      }
+    });
   });
-  musicPanels.forEach((panel) => {
-    const isSelected = panel.dataset.musicPanel === selectedTab.dataset.musicTab;
-    panel.hidden = !isSelected;
-    panel.classList.toggle("is-selected", isSelected);
-  });
-  if (moveFocus) {
-    selectedTab.focus();
-  }
-};
 
-musicTabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => selectMusicPath(tab));
-  tab.addEventListener("keydown", (event) => {
-    let nextIndex;
-    if (event.key === "ArrowRight") {
-      nextIndex = (index + 1) % musicTabs.length;
-    } else if (event.key === "ArrowLeft") {
-      nextIndex = (index - 1 + musicTabs.length) % musicTabs.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = musicTabs.length - 1;
-    } else {
-      return;
+  exploreSeabedButton.addEventListener("click", () => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    seabedShowcase.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+    const firstJewel = seabedShowcase.querySelector("[data-jewel-open]");
+    if (firstJewel) {
+      firstJewel.focus({ preventScroll: true });
     }
-
-    event.preventDefault();
-    selectMusicPath(musicTabs[nextIndex], true);
   });
-});
+
+  musicChoiceButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (activeZone !== 2) {
+        return;
+      }
+
+      const choice = button.dataset.musicChoice;
+      const bubbleRect = button.getBoundingClientRect();
+      const jellyfishRect = diveSwimmer.getBoundingClientRect();
+      const bubbleCenterX = bubbleRect.left + bubbleRect.width / 2;
+      const bubbleCenterY = bubbleRect.top + bubbleRect.height / 2;
+      const jellyfishCenterX = jellyfishRect.left + jellyfishRect.width / 2;
+      const jellyfishCenterY = jellyfishRect.top + jellyfishRect.height / 2;
+
+      diveSwimmer.style.setProperty("--jellyfish-target-x", `${bubbleCenterX - jellyfishCenterX}px`);
+      diveSwimmer.style.setProperty("--jellyfish-target-y", `${bubbleCenterY - jellyfishCenterY}px`);
+      oceanScene.dataset.musicPath = choice;
+      musicChoiceButtons.forEach((choiceButton) => {
+        choiceButton.disabled = true;
+        choiceButton.setAttribute("aria-pressed", String(choiceButton === button));
+      });
+
+      pathRevealTimeout = window.setTimeout(() => {
+        if (activeZone !== 2 || oceanScene.dataset.musicPath !== choice) {
+          return;
+        }
+
+        if (window.matchMedia("(max-width: 767.98px)").matches) {
+          diveSwimmer.style.setProperty("--jellyfish-target-x", "0px");
+          diveSwimmer.style.setProperty("--jellyfish-target-y", "0px");
+        }
+        musicChoices.hidden = true;
+        musicResult.hidden = false;
+        musicResult.setAttribute("aria-hidden", "false");
+        musicCards.forEach((card) => setPanelVisibility(card, card.dataset.musicCard === choice));
+        window.requestAnimationFrame(() => {
+          musicResult.classList.add("is-visible");
+          musicBackButton.focus();
+        });
+      }, 850);
+    });
+  });
+
+  musicBackButton.addEventListener("click", () => {
+    resetMusicPath();
+    musicChoices.hidden = activeZone !== 2;
+    if (activeZone === 2) {
+      window.requestAnimationFrame(() => musicChoices.classList.add("is-visible"));
+    }
+  });
+}
 
 const jewelModal = document.querySelector("[data-jewel-modal]");
 
 if (jewelModal) {
   const jewelDialog = jewelModal.querySelector(".jewel-dialog");
   const jewelModalTitle = jewelModal.querySelector("[data-jewel-modal-title]");
-  const jewelModalKicker = jewelModal.querySelector("[data-jewel-modal-kicker]");
   const jewelCloseButton = jewelModal.querySelector("[data-jewel-close]");
   const jewelPanels = [...jewelModal.querySelectorAll("[data-jewel-content]")];
   const jewelTriggers = document.querySelectorAll("[data-jewel-open]");
@@ -252,7 +402,6 @@ if (jewelModal) {
         panel.setAttribute("aria-hidden", String(!isSelected));
       });
       jewelModalTitle.textContent = trigger.dataset.jewelTopic;
-      jewelModalKicker.textContent = `${trigger.dataset.jewelTitle} · FAVORITE COLLECTION`;
       jewelModal.hidden = false;
       document.body.classList.add("jewel-modal-open");
       window.requestAnimationFrame(() => {
@@ -281,55 +430,66 @@ if (jewelModal) {
   });
 }
 
-// Edit these genre lists to add or replace your own movie recommendations.
-const movieRecommendationsByGenre = {
+const moviesByGenre = {
   drama: [
-    { title: "Little Women", year: 2019, note: "I recommend this for its warm characters, beautiful settings, and thoughtful story about family." },
-    { title: "Hidden Figures", year: 2016, note: "An uplifting pick about determination, teamwork, and brilliance that deserves to be seen." },
-    { title: "Good Will Hunting", year: 1997, note: "I like this one for its heartfelt performances and story about finding your direction." }
+    { title: "Lady Bird", year: 2017 },
+    { title: "Parachute", year: 2023 },
+    { title: "Lost and Found", year: 1996 },
+    { title: "Swing Girls", year: 2004 },
+    { title: "Nobody Knows", year: 2004 }
   ],
   fantasy: [
-    { title: "Spirited Away", year: 2001, note: "A visually wondrous adventure with little details that make every rewatch rewarding." },
-    { title: "Spider-Man: Into the Spider-Verse", year: 2018, note: "I recommend it for its inventive animation and energetic, heartfelt storytelling." },
-    { title: "Coco", year: 2017, note: "A colorful, moving story about family, music, and remembering the people we love." }
+    { title: "Coraline", year: 2009 },
+    { title: "Kiki's Delivery Service", year: 1989 },
+    { title: "Miss Peregrine's Home for Peculiar Children", year: 2016 },
+    { title: "My Neighbor Totoro", year: 1988 },
+    { title: "Edward Scissorhands", year: 1990 }
   ],
   crime: [
-    { title: "Catch Me If You Can", year: 2002, note: "A lively cat-and-mouse story with a fun pace and two magnetic leads." },
-    { title: "Ocean's Eleven", year: 2001, note: "A stylish, easy-to-watch heist with a clever plan and a great ensemble." },
-    { title: "The Godfather", year: 1972, note: "A richly atmospheric classic with iconic performances and careful storytelling." }
+    { title: "Blue Velvet", year: 1986 },
+    { title: "Forgotten", year: 2017 },
+    { title: "Se7en", year: 1995 },
+    { title: "Lilya 4-ever", year: 2002 },
+    { title: "All About Lily Chou-Chou", year: 2001 }
   ],
   thriller: [
-    { title: "Searching", year: 2018, note: "Its screen-based storytelling makes every clue feel close at hand and keeps the tension high." },
-    { title: "Run", year: 2020, note: "A compact, tense watch that builds its suspense scene by scene." },
-    { title: "Prisoners", year: 2013, note: "A gripping mystery-thriller with a moody atmosphere and difficult choices at its center." }
+    { title: "Liverleaf", year: 2018 },
+    { title: "Ballerina", year: 2023 },
+    { title: "Nightcrawler", year: 2014 },
+    { title: "Paprika", year: 2006 },
+    { title: "Noriko's Dinner Table", year: 2005 }
   ],
   mystery: [
-    { title: "Knives Out", year: 2019, note: "A playful whodunit full of personality, sharp clues, and delightful twists." },
-    { title: "Enola Holmes", year: 2020, note: "A lively mystery with a curious lead and lots to notice along the way." },
-    { title: "The Prestige", year: 2006, note: "I recommend this for its layered clues and the fun of piecing the puzzle together." }
+    { title: "Donnie Darko", year: 2001 },
+    { title: "Mulholland Drive", year: 2001 },
+    { title: "Twin Peaks: Fire Walk with Me", year: 1992 },
+    { title: "Identity", year: 2003 },
+    { title: "Perfect Blue", year: 1997 }
   ],
   horror: [
-    { title: "Get Out", year: 2017, note: "Clever ideas meet a tense, tightly paced story that stays with you afterward." },
-    { title: "A Quiet Place", year: 2018, note: "A suspenseful pick that turns every quiet moment into part of the story." },
-    { title: "Coraline", year: 2009, note: "A wonderfully strange animated world with just the right eerie edge." }
+    { title: "Midsommar", year: 2019 },
+    { title: "Bones and All", year: 2022 },
+    { title: "Raw", year: 2016 },
+    { title: "Hereditary", year: 2018 },
+    { title: "Carrie", year: 1976 }
   ]
 };
 
-const moviePlayer = document.querySelector(".media-player");
+const potionOracle = document.querySelector("[data-movie-oracle]");
 
-if (moviePlayer) {
-  const genreButtons = moviePlayer.querySelectorAll("[data-genre]");
-  const shuffleButton = moviePlayer.querySelector("[data-shuffle]");
-  const anotherButton = moviePlayer.querySelector("[data-recommend-another]");
-  const recommendationCard = moviePlayer.querySelector("[data-recommendation]");
-  const recommendationKicker = moviePlayer.querySelector("[data-recommendation-kicker]");
-  const recommendationTitle = moviePlayer.querySelector("[data-recommendation-title]");
-  const recommendationYear = moviePlayer.querySelector("[data-recommendation-year]");
-  const recommendationNote = moviePlayer.querySelector("[data-recommendation-note]");
-  const playerStatus = moviePlayer.querySelector("[data-player-status]");
-  const genres = Object.keys(movieRecommendationsByGenre);
+if (potionOracle) {
+  const genreButtons = [...potionOracle.querySelectorAll("[data-genre]")];
+  const mixButton = potionOracle.querySelector("[data-mix-brew]");
+  const witchButton = potionOracle.querySelector("[data-witch-decide]");
+  const cauldronStage = potionOracle.querySelector("[data-cauldron-stage]");
+  const movieResult = potionOracle.querySelector("[data-movie-result]");
+  const resultTitle = potionOracle.querySelector("[data-result-title]");
+  const resultYear = potionOracle.querySelector("[data-result-year]");
+  const resultGenre = potionOracle.querySelector("[data-result-genre]");
+  const potionStatus = potionOracle.querySelector("[data-potion-status]");
   let selectedGenre = "";
   let previousRecommendation = null;
+  let brewTimeout;
 
   const chooseRandom = (items) => items[Math.floor(Math.random() * items.length)];
 
@@ -341,43 +501,51 @@ if (moviePlayer) {
     });
   };
 
-  const showRecommendation = (genre) => {
-    const options = movieRecommendationsByGenre[genre];
-    const alternatives = options.length > 1
-      ? options.filter((movie) => movie !== previousRecommendation)
-      : options;
+  const mixPotion = (letWitchChoose = false) => {
+    if (letWitchChoose) {
+      selectedGenre = "";
+      updateGenreButtons();
+    }
+
+    const candidates = letWitchChoose || !selectedGenre
+      ? Object.entries(moviesByGenre).flatMap(([genre, movies]) => movies.map((movie) => ({ genre, movie })))
+      : moviesByGenre[selectedGenre].map((movie) => ({ genre: selectedGenre, movie }));
+    const alternatives = previousRecommendation && candidates.length > 1
+      ? candidates.filter(({ genre, movie }) => genre !== previousRecommendation.genre || movie !== previousRecommendation.movie)
+      : candidates;
     const recommendation = chooseRandom(alternatives);
     previousRecommendation = recommendation;
+    const genreName = genreButtons.find((button) => button.dataset.genre === recommendation.genre).textContent.trim();
 
-    recommendationKicker.textContent = `MOVIE PICK · ${genre.toUpperCase()}`;
-    recommendationTitle.textContent = recommendation.title;
-    recommendationYear.textContent = String(recommendation.year);
-    recommendationNote.textContent = recommendation.note || "Write your personal note here...";
-    recommendationCard.classList.remove("is-visible");
-    recommendationCard.hidden = false;
-    void recommendationCard.offsetWidth;
-    recommendationCard.classList.add("is-visible");
-    anotherButton.hidden = false;
-    playerStatus.textContent = `Your ${genre} pick: ${recommendation.title}.`;
-  };
+    resultTitle.textContent = recommendation.movie.title;
+    resultYear.textContent = String(recommendation.movie.year);
+    resultGenre.textContent = genreName;
+    movieResult.hidden = false;
+    movieResult.classList.remove("is-visible");
+    void movieResult.offsetWidth;
+    movieResult.classList.add("is-visible");
 
-  const selectGenre = (genre) => {
-    selectedGenre = genre;
-    updateGenreButtons();
-    showRecommendation(genre);
+    window.clearTimeout(brewTimeout);
+    cauldronStage.classList.remove("is-brewing");
+    void cauldronStage.offsetWidth;
+    cauldronStage.classList.add("is-brewing");
+    potionStatus.textContent = "Your movie potion is ready.";
+
+    brewTimeout = window.setTimeout(() => {
+      cauldronStage.classList.remove("is-brewing");
+    }, 600);
   };
 
   genreButtons.forEach((button) => {
-    button.addEventListener("click", () => selectGenre(button.dataset.genre));
+    button.addEventListener("click", () => {
+      selectedGenre = button.dataset.genre;
+      updateGenreButtons();
+      movieResult.hidden = true;
+      movieResult.classList.remove("is-visible");
+      potionStatus.textContent = "Ingredient selected. Mix the brew when you’re ready.";
+    });
   });
 
-  shuffleButton.addEventListener("click", () => {
-    selectGenre(chooseRandom(genres));
-  });
-
-  anotherButton.addEventListener("click", () => {
-    if (selectedGenre) {
-      showRecommendation(selectedGenre);
-    }
-  });
+  mixButton.addEventListener("click", () => mixPotion());
+  witchButton.addEventListener("click", () => mixPotion(true));
 }

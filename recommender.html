@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9f2ef">
-  <meta name="description" content="Choose a movie genre and get a hand-picked film recommendation from Fatima Huseynli.">
+  <meta name="description" content="Choose a genre ingredient or let the Sea-Witch decide your movie potion.">
   <title>Movie Recommender — Fatima Huseynli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,80 +32,148 @@
   <main id="main">
     <section class="recommender-page container" aria-labelledby="recommender-title">
       <header class="recommender-heading">
-        <p class="eyebrow"><span class="status-dot"></span> A LITTLE SOMETHING TO WATCH</p>
-        <h1 id="recommender-title">Get a Movie <span class="text-accent">Recommendation.</span></h1>
-        <p class="page-intro">Pick a mood, press play in your imagination, and see what finds you.</p>
+        <p class="eyebrow"><span class="status-dot"></span>Fatima's Movie Potion</p>
+        <h1 id="recommender-title"><span class="text-accent">Sea-Witch’s Brew ༄.°</span></h1>
+        <p class="page-intro">Choose a genre ingredient or let the witch decide, then mix your brew to get a special recommendation from my favorites.</p>
       </header>
 
-      <section class="media-player" aria-label="Movie recommendation player">
-        <div class="media-player-topbar">
-          <span class="player-brand"><span class="player-brand-dot" aria-hidden="true"></span> FATIMA’S MOVIE MIX</span>
-          <span class="player-window-label">Y2K PLAYER · 01</span>
+      <section class="potion-console" data-movie-oracle aria-label="Sea-Witch’s Brew ༄.°">
+        <div class="potion-console-topbar">
+          <span class="potion-console-brand"><span aria-hidden="true">✧</span> FATIMA’S SECRET POTION LAB</span>
         </div>
-        <div class="media-player-screen">
-          <div class="player-screen-art" aria-hidden="true">
-            <span class="player-orbit orbit-a"></span>
-            <span class="player-orbit orbit-b"></span>
-            <span class="player-spark">✳</span>
-          </div>
-          <div class="player-intro">
-            <p class="eyebrow">YOUR NEXT LITTLE OBSESSION</p>
-            <h2>Find your next favorite.</h2>
-            <p>Something for a cozy night in, a plot twist, or a little movie magic.</p>
-          </div>
-
-          <section class="genre-picker" aria-labelledby="genre-heading">
-            <div class="genre-heading-row">
-              <h3 id="genre-heading">Choose your genre</h3>
-              <span>6 moods · endless possibilities</span>
+        <div class="potion-console-screen">
+          <section class="ingredient-picker" aria-labelledby="ingredient-heading">
+            <div class="ingredient-heading-row">
+              <h2 id="ingredient-heading">Choose your ingredients</h2>
+              <span>Pick a genre, or invite the witch</span>
             </div>
-            <div class="genre-grid">
-              <button class="genre-button genre-drama" type="button" data-genre="drama" aria-pressed="false">Drama</button>
-              <button class="genre-button genre-fantasy" type="button" data-genre="fantasy" aria-pressed="false">Fantasy</button>
-              <button class="genre-button genre-crime" type="button" data-genre="crime" aria-pressed="false">Crime</button>
-              <button class="genre-button genre-thriller" type="button" data-genre="thriller" aria-pressed="false">Thriller</button>
-              <button class="genre-button genre-mystery" type="button" data-genre="mystery" aria-pressed="false">Mystery</button>
-              <button class="genre-button genre-horror" type="button" data-genre="horror" aria-pressed="false">Horror</button>
+            <div class="genre-pills" role="group" aria-label="Choose a movie genre or let the witch decide">
+              <button class="genre-pill" type="button" data-genre="drama" aria-pressed="false">Drama</button>
+              <button class="genre-pill" type="button" data-genre="fantasy" aria-pressed="false">Fantasy</button>
+              <button class="genre-pill" type="button" data-genre="crime" aria-pressed="false">Crime</button>
+              <button class="genre-pill" type="button" data-genre="thriller" aria-pressed="false">Thriller</button>
+              <button class="genre-pill" type="button" data-genre="mystery" aria-pressed="false">Mystery</button>
+              <button class="genre-pill" type="button" data-genre="horror" aria-pressed="false">Horror</button>
+              <button class="witch-button" type="button" data-witch-decide>
+                Let the Witch Decide˚˖𓍢ִ໋❀
+              </button>
             </div>
           </section>
 
-          <div class="player-actions">
-            <button class="button button-primary shuffle-button" type="button" data-shuffle>Shuffle / Surprise Me <span aria-hidden="true">✦</span></button>
-            <button class="button button-secondary another-button" type="button" data-recommend-another hidden>Recommend Another <span aria-hidden="true">↻</span></button>
+          <div class="potion-actions">
+            <button class="mix-brew-button" type="button" data-mix-brew>Mix the Brew ‧ 𖦹˚.</button>
           </div>
 
-          <article class="recommendation-card" data-recommendation aria-labelledby="recommendation-title" hidden>
-            <div class="recommendation-card-top">
-              <span class="recommendation-kicker" data-recommendation-kicker></span>
-              <span class="recommendation-spark" aria-hidden="true">✧</span>
-            </div>
-            <h3 id="recommendation-title" data-recommendation-title></h3>
-            <p class="recommendation-year" data-recommendation-year></p>
-            <p class="recommendation-note" data-recommendation-note></p>
-          </article>
-          <p class="player-status" data-player-status role="status" aria-live="polite">Tap a genre or surprise me to get started.</p>
+          <div class="cauldron-stage" data-cauldron-stage>
+            <article class="brew-result" data-movie-result aria-live="polite" aria-atomic="true" hidden>
+              <h2 class="brew-result-title" data-result-title></h2>
+              <p class="brew-result-year" data-result-year></p>
+              <span class="brew-result-genre" data-result-genre></span>
+            </article>
+            <svg class="sea-witch-chalice potion-cauldron" viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="chalice-glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#CAA9F3" stop-opacity=".42"/>
+                  <stop offset=".48" stop-color="#7997E6" stop-opacity=".25"/>
+                  <stop offset="1" stop-color="#0E155E" stop-opacity=".62"/>
+                </linearGradient>
+                <linearGradient id="chalice-rim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".92"/>
+                  <stop offset=".38" stop-color="#CAA9F3" stop-opacity=".78"/>
+                  <stop offset="1" stop-color="#206ABC" stop-opacity=".74"/>
+                </linearGradient>
+                <linearGradient id="potion-glow" x1="0" y1="0" x2=".15" y2="1">
+                  <stop offset="0" stop-color="#CAA9F3" stop-opacity=".9"/>
+                  <stop offset=".38" stop-color="#B37AD4" stop-opacity=".94"/>
+                  <stop offset=".76" stop-color="#7997E6" stop-opacity=".95"/>
+                  <stop offset="1" stop-color="#206ABC" stop-opacity=".98"/>
+                </linearGradient>
+                <radialGradient id="potion-mist">
+                  <stop offset="0" stop-color="#F7EFFF" stop-opacity=".88"/>
+                  <stop offset=".42" stop-color="#CAA9F3" stop-opacity=".48"/>
+                  <stop offset="1" stop-color="#B37AD4" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="chalice-pearl" cx=".28" cy=".2">
+                  <stop offset="0" stop-color="#fff"/>
+                  <stop offset=".55" stop-color="#F5E9FF"/>
+                  <stop offset="1" stop-color="#CAA9F3"/>
+                </radialGradient>
+                <filter id="chalice-glow" x="-.5" y="-.5" width="2" height="2">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <clipPath id="chalice-bowl-clip">
+                  <path d="M91 116Q280 151 469 116L443 282Q435 327 280 354Q125 327 117 282Z"/>
+                </clipPath>
+              </defs>
+
+              <g class="chalice-handles" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M103 130C51 111 25 143 34 174C41 201 70 211 84 192C96 176 80 159 65 168C52 176 60 190 71 187" stroke="#B37AD4" stroke-opacity=".72" stroke-width="7"/>
+                <path d="M457 130C509 111 535 143 526 174C519 201 490 211 476 192C464 176 480 159 495 168C508 176 500 190 489 187" stroke="#7997E6" stroke-opacity=".78" stroke-width="7"/>
+                <path d="M103 130C51 111 25 143 34 174C41 201 70 211 84 192" stroke="#CAA9F3" stroke-opacity=".44" stroke-width="16"/>
+                <path d="M457 130C509 111 535 143 526 174C519 201 490 211 476 192" stroke="#7997E6" stroke-opacity=".48" stroke-width="16"/>
+              </g>
+
+              <g class="chalice-roots" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M280 347C259 369 263 382 280 395C298 408 319 423 363 414C389 408 399 422 372 430C331 443 301 426 280 406C259 426 229 443 188 430C161 422 171 408 197 414C241 423 262 408 280 395" stroke="#0E155E" stroke-opacity=".84" stroke-width="15"/>
+                <path d="M280 349C266 369 274 382 289 395C307 411 332 423 365 413C386 407 393 418 370 426C331 438 302 421 280 402C256 421 229 438 190 426C167 418 174 407 195 413C228 423 254 411 272 395" stroke="url(#chalice-rim)" stroke-width="7"/>
+                <path d="M278 374C246 361 226 369 226 382C226 393 244 398 259 390M284 375C315 359 340 369 338 383C336 395 317 398 300 389" stroke="#CAA9F3" stroke-opacity=".86" stroke-width="5"/>
+                <path d="M280 396C278 410 278 420 280 433M242 415C232 402 215 400 207 405M320 415C333 401 349 400 357 405" stroke="#206ABC" stroke-width="4"/>
+                <path d="M192 430Q280 448 368 430" stroke="#CAA9F3" stroke-opacity=".82" stroke-width="5"/>
+              </g>
+
+              <g clip-path="url(#chalice-bowl-clip)">
+                <path d="M89 153C147 143 202 161 258 151C324 139 382 162 471 145L447 292Q429 332 280 359Q131 332 113 292Z" fill="url(#potion-glow)"/>
+                <ellipse cx="227" cy="226" rx="125" ry="80" fill="url(#potion-mist)" opacity=".8"/>
+                <ellipse cx="360" cy="253" rx="115" ry="72" fill="url(#potion-mist)" opacity=".62"/>
+                <g class="chalice-liquid-swirl" fill="none" stroke-linecap="round">
+                  <path d="M98 214C157 174 208 253 267 213C329 171 378 248 462 197" stroke="#F5E9FF" stroke-opacity=".62" stroke-width="5"/>
+                  <path d="M106 252C172 218 210 284 277 248C340 215 398 282 453 245" stroke="#CAA9F3" stroke-opacity=".78" stroke-width="7"/>
+                  <path d="M121 283C178 257 217 313 279 280C342 246 385 300 437 276" stroke="#206ABC" stroke-opacity=".64" stroke-width="6"/>
+                  <path d="M113 231C184 204 218 265 289 226C351 192 396 246 449 220" stroke="#B37AD4" stroke-opacity=".8" stroke-width="3"/>
+                </g>
+                <path d="M107 178C191 162 218 194 280 178C349 160 393 191 454 172" fill="none" stroke="#fff" stroke-opacity=".58" stroke-width="3"/>
+                <g class="chalice-bubbles" fill="url(#chalice-pearl)" filter="url(#chalice-glow)">
+                  <circle class="chalice-bubble bubble-a" cx="153" cy="291" r="6"/>
+                  <circle class="chalice-bubble bubble-b" cx="203" cy="266" r="4"/>
+                  <circle class="chalice-bubble bubble-c" cx="257" cy="309" r="7"/>
+                  <circle class="chalice-bubble bubble-d" cx="315" cy="281" r="5"/>
+                  <circle class="chalice-bubble bubble-e" cx="365" cy="305" r="4"/>
+                  <circle class="chalice-bubble bubble-f" cx="410" cy="260" r="6"/>
+                </g>
+              </g>
+
+              <path class="chalice-glass-body" d="M58 91C112 63 188 49 280 49C372 49 448 63 502 91C518 99 507 111 480 118L444 282C435 327 359 359 280 364C201 359 125 327 116 282L80 118C53 111 42 99 58 91Z" fill="url(#chalice-glass)" stroke="#EDE4FF" stroke-opacity=".88" stroke-width="4"/>
+              <path d="M91 119C153 137 218 143 280 143C342 143 407 137 469 119L441 281C431 323 355 350 280 355C205 350 129 323 119 281Z" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="2"/>
+              <path d="M111 138L132 276C139 307 174 325 205 335" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+              <path d="M449 139L430 264" fill="none" stroke="#CAA9F3" stroke-opacity=".62" stroke-width="4" stroke-linecap="round"/>
+
+              <path d="M52 91C110 63 190 49 280 49C370 49 450 63 508 91C519 97 517 108 505 114C437 139 351 149 280 149C209 149 123 139 55 114C43 108 41 97 52 91Z" fill="url(#chalice-rim)" fill-opacity=".72" stroke="#F8F3FF" stroke-width="4"/>
+              <path d="M58 99C126 124 207 135 280 135C353 135 434 124 502 99" fill="none" stroke="#fff" stroke-opacity=".94" stroke-width="4"/>
+              <path d="M72 112C142 133 212 142 280 142C348 142 418 133 488 112" fill="none" stroke="#206ABC" stroke-opacity=".62" stroke-width="3"/>
+
+              <g class="chalice-coral" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalice-glow)">
+                <path d="M88 110C83 99 88 91 97 86M95 101C107 98 111 91 110 83M465 110C470 99 465 91 456 86M458 101C446 98 442 91 443 83" stroke="#B37AD4" stroke-width="4"/>
+                <path d="M126 119C124 111 128 106 134 101M434 119C436 111 432 106 426 101" stroke="#CAA9F3" stroke-opacity=".9" stroke-width="3"/>
+              </g>
+              <g class="chalice-pearls" fill="url(#chalice-pearl)" filter="url(#chalice-glow)">
+                <circle cx="92" cy="101" r="6"/><circle cx="145" cy="119" r="5"/>
+                <circle cx="198" cy="132" r="4"/><circle cx="280" cy="139" r="6"/>
+                <circle cx="362" cy="132" r="4"/><circle cx="415" cy="119" r="5"/>
+                <circle cx="468" cy="101" r="6"/>
+              </g>
+              <path d="M78 93C149 61 211 57 280 57C349 57 411 61 482 93" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="3" stroke-linecap="round"/>
+              <path d="M91 165C97 191 103 221 112 247" fill="none" stroke="#CAA9F3" stroke-opacity=".38" stroke-width="3" stroke-linecap="round"/>
+              <path d="M280 368C273 377 274 387 280 395C287 386 288 376 280 368Z" fill="#CAA9F3" fill-opacity=".88" filter="url(#chalice-glow)"/>
+            </svg>
+          </div>
+
+          <p class="potion-status" data-potion-status role="status" aria-live="polite">Choose a genre, then mix your brew.</p>
         </div>
-        <div class="media-player-foot">
-          <span>GOOD VIBES · HAND-PICKED</span>
-          <span class="player-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="potion-console-foot">
+          <span aria-hidden="true">✧ ✦ ✧</span>
         </div>
       </section>
-    </section>
-    <section class="site-rating container" data-site-rating aria-labelledby="site-rating-title">
-      <div class="site-rating-copy">
-        <p class="eyebrow">A LITTLE LOVE FOR THIS CORNER OF THE WEB ͙͘͡★ </p>
-        <h2 id="site-rating-title">˗ˏˋ Rate My Website  ˎˊ˗ </h2>
-      </div>
-      <div class="rating-interaction">
-        <div class="rating-stars" role="group" aria-label="Rate my website from one to five stars">
-          <button class="rating-star" type="button" aria-label="1 star" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="2 stars" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="3 stars" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="4 stars" aria-pressed="false" data-rating-star>★</button>
-          <button class="rating-star" type="button" aria-label="5 stars" aria-pressed="false" data-rating-star>★</button>
-        </div>
-        <p class="rating-note" data-rating-note role="status" aria-live="polite" hidden>don't be sad you can't rate it lower! be happy you made me happy! :3</p>
-      </div>
     </section>
   </main>
 
