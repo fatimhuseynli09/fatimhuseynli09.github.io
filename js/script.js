@@ -21,6 +21,7 @@ if (isReload || isFirstVisit) {
   const introVideo = document.createElement("video");
   introVideo.className = "intro-splash-video";
   introVideo.src = "images/intro.mp4";
+  introVideo.preload = "auto";
   introVideo.autoplay = true;
   introVideo.muted = true;
   introVideo.playsInline = true;
@@ -214,6 +215,7 @@ if (profileQuest) {
 
   const resetMusicPath = () => {
     window.clearTimeout(pathRevealTimeout);
+    oceanScene.classList.remove("music-card-open");
     musicChoices.hidden = true;
     musicChoices.classList.remove("is-visible");
     musicResult.hidden = true;
@@ -349,6 +351,7 @@ if (profileQuest) {
         musicResult.hidden = false;
         musicResult.setAttribute("aria-hidden", "false");
         musicCards.forEach((card) => setPanelVisibility(card, card.dataset.musicCard === choice));
+        oceanScene.classList.add("music-card-open");
         window.requestAnimationFrame(() => {
           musicResult.classList.add("is-visible");
           musicBackButton.focus();
